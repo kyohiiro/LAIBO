@@ -303,7 +303,8 @@
   letter-spacing: 0.04em;
   color: var(--color-white);
   margin: 0;
-  text-shadow: 0.045em 0.045em 0 var(--art-1);
+  -webkit-text-stroke: 0.022em currentColor;
+  text-shadow: 0.045em 0.045em 0 var(--art-3);
 }
 .auth-aside .auth-tagline {
   font-size: 19px;
@@ -418,6 +419,8 @@
   font-weight: 400;
   font-size: 26px;
   letter-spacing: 0.06em;
+  -webkit-text-stroke: 0.9px currentColor;
+  text-shadow: 2px 2px 0 var(--color-accent);
   color: var(--color-primary-deep);
   margin: 0 0 2px;
 }
@@ -489,7 +492,8 @@
     line-height: 1;
     letter-spacing: 0.04em;
     color: var(--color-white);
-    text-shadow: 0.05em 0.05em 0 var(--art-1);
+    -webkit-text-stroke: 0.022em currentColor;
+    text-shadow: 0.05em 0.05em 0 var(--art-3);
   }
   .auth-brand .auth-tagline {
     font-size: clamp(14.5px, 3.8cqw, 17px);
