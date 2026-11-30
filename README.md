@@ -3,39 +3,46 @@
 Prototype web perpustakaan LAIBO dengan antarmuka **anggota** dan **pengelola (Petugas/Administrator)**, dibuat sesuai `docs/LAIBO_Blueprint_Prototype.md`. Seluruh data dan transaksi adalah **simulasi** di browser; tidak ada backend, database, API eksternal, atau autentikasi sungguhan.
 
 ## Teknologi
+
 - HTML5, CSS3 (token tema terang/gelap), JavaScript vanilla (skrip klasik, namespace `window.LAIBO`)
 - Router hash (`#/rute`), penyimpanan `localStorage` untuk data demo & preferensi
 - Tanpa framework, tanpa dependensi, tanpa langkah build
-- Font Inter (700) dan Roboto (400/500/700) dimuat opsional dari Google Fonts; offline memakai font sistem
+- Font Inter (700), Poppins (400/500/700 + miring 400), dan DotGothic16 (wordmark) dimuat opsional dari Google Fonts; offline memakai font sistem
 
 ## Persyaratan
+
 Hanya browser modern (Chrome, Edge, Firefox, Safari). Opsional: ekstensi **Live Server** di VS Code, atau Python 3 / Node.js untuk server statis.
 
 ## Membuka & menjalankan
+
 **VS Code:** File → Open Folder… → pilih folder `LAIBO`. Lalu salah satu:
+
 1. Klik kanan `index.html` → **Open with Live Server** (ekstensi direkomendasikan otomatis), atau
 2. Terminal VS Code: `python3 -m http.server 8000` (atau `npm start`), buka http://localhost:8000, atau
 3. Klik dua kali `index.html` untuk membukanya langsung (file://) — berfungsi tanpa server.
 
 **Akses cepat**
-- Anggota: tombol *Masuk sebagai Anggota* di `#/masuk`.
-- Pengelola: `#/pengelola/masuk` → *Masuk sebagai Petugas* / *Masuk sebagai Administrator* (tanpa kredensial).
-- Setel ulang data: Pengaturan pengelola → *Setel Ulang Data*.
+
+- Anggota: tombol _Masuk sebagai Anggota_ di `#/masuk`.
+- Pengelola: `#/pengelola/masuk` → _Masuk sebagai Petugas_ / _Masuk sebagai Administrator_ (tanpa kredensial).
+- Setel ulang data: Pengaturan pengelola → _Setel Ulang Data_.
 
 ## Folder utama
-| Folder | Tanggung jawab |
-|---|---|
-| `css/` | Token desain, dasar, tata letak, komponen, gaya anggota & pengelola |
-| `js/data/` | Data awal: 7 buku (`books.js`), isi reader, ulasan, anggota, transaksi, notifikasi |
-| `assets/images/covers/` | Cover buku (PNG, 2:3) |
-| `js/services/` | Store localStorage dan aturan bisnis simulasi |
-| `js/components/` | Komponen UI dan shell anggota/pengelola |
-| `js/pages/user`, `js/pages/admin` | Halaman antarmuka anggota dan pengelola |
-| `js/utils/` | Helper, ikon, sampul SVG, tema |
-| `assets/` | Aset statis (favicon; ikon & sampul lain dibuat lewat JS) |
-| `docs/` | Blueprint sumber |
+
+| Folder                            | Tanggung jawab                                                                     |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| `css/`                            | Token desain, dasar, tata letak, komponen, gaya anggota & pengelola                |
+| `js/data/`                        | Data awal: 7 buku (`books.js`), isi reader, ulasan, anggota, transaksi, notifikasi |
+| `assets/images/covers/`           | Cover buku (PNG, 2:3)                                                              |
+| `js/services/`                    | Store localStorage dan aturan bisnis simulasi                                      |
+| `js/components/`                  | Komponen UI dan shell anggota/pengelola                                            |
+| `js/pages/user`, `js/pages/admin` | Halaman antarmuka anggota dan pengelola                                            |
+| `js/utils/`                       | Helper, ikon, sampul SVG, tema                                                     |
+| `assets/`                         | Aset statis (favicon; ikon & sampul lain dibuat lewat JS)                          |
+| `docs/`                           | Blueprint sumber                                                                   |
 
 ## Catatan & batasan teknis
+
 - Mengelola koleksi: lihat [`PANDUAN-MENGELOLA-KOLEKSI.md`](PANDUAN-MENGELOLA-KOLEKSI.md). Tanggal acuan aplikasi: 27 November 2026 (`L.REF_DATE`); perubahan `books.js`/`reviews.js`/`users.js` otomatis membangun ulang data di browser.
 - Format ID akun `#<peran><MM><DD><YY><urut>` (Administrator 00, Petugas 01, Anggota 11).
 - Semua operasi (pinjam, reservasi, antrean, denda, penangguhan, balasan tiket, ekspor CSV) hanya diproses di browser; bukan transaksi server. Tidak ada email yang dikirim dan tidak ada autentikasi Google/OAuth.
@@ -45,6 +52,7 @@ Hanya browser modern (Chrome, Edge, Firefox, Safari). Opsional: ekstensi **Live 
 - Izin Petugas vs Administrator hanya ditegakkan di antarmuka; produk nyata harus menegakkannya di server.
 
 ## Struktur proyek
+
 ```
 LAIBO/
 ├── .vscode/  # Pengaturan & rekomendasi ekstensi VS Code

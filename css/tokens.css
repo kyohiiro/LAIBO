@@ -34,13 +34,13 @@
   --color-sidebar: #2f2f52;
   --color-white: #ffffff;
 
-  /* Tipografi: Inter 700 (tampilan/H1–H2), Roboto 700 (subjudul & label tebal), Roboto 400 (isi) */
+  /* Tipografi: Inter 700 (tampilan/H1–H2), Poppins 700 (subjudul & label tebal), Poppins 400/500 (isi), DotGothic16 (wordmark LAIBO) */
   --font-display:
     "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-heading:
-    "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-body:
-    "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   /* tebal garis: standar komponen 1.5px, penekanan 2px */
   --bw: 2.3px;

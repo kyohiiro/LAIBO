@@ -110,7 +110,7 @@
       action = `<button class="btn" data-act="queue-physical">Masuk Antrean</button><span class="small muted">Semua eksemplar sedang dipinjam/direservasi.</span>`;
     else
       action = `<button class="btn" disabled>Tidak Tersedia</button><span class="small muted">Tidak ada eksemplar yang dapat dipinjamkan saat ini.</span>`;
-    return `<div class="acq-card"><div class="acq-head">${icon("building", 20)} Reservasi Buku Fisik ${pi.available > 0 ? ui.badge("Tersedia", "success") : ui.badge("Semua salinan dipinjam", "warning")}</div>
+    return `<div class="acq-card"><div class="acq-head">${icon("building", 20)} Reservasi Buku Fisik ${pi.available > 0 ? ui.badge("Tersedia", "success") : ui.badge("Ikut Antrean", "warning")}</div>
       <ul><li>Eksemplar tersedia: <b>${pi.available}</b> · dipinjam: <b>${pi.borrowed}</b>${pi.reserved ? ` · direservasi: <b>${pi.reserved}</b>` : ""}${pi.repair ? ` · dalam perbaikan: <b>${pi.repair}</b>` : ""}</li>
       <li>${b.requiresApproval ? icon("alert", 14) + " <b>Persetujuan petugas diperlukan</b> sebelum reservasi dikonfirmasi." : "Tidak memerlukan persetujuan khusus."}</li><li>Antrean fisik: <b>${pi.queue} orang</b></li></ul>${action}</div>`;
   }
