@@ -1,0 +1,138 @@
+/* LAIBO design tokens — palet lavender (terang & gelap). Semua warna dipusatkan di sini. */
+:root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-primary: #8585d9;
+  --color-primary-strong: #5e5ec4; /* isi tombol & tautan (kontras AA dengan teks putih) */
+  --color-primary-deep: #46468f; /* teks di atas Primary Soft */
+  --color-primary-soft: #e8e6fa;
+  --color-secondary: #dcc9ea;
+  --color-accent: #e8d6a6;
+  --color-text: #000000;
+  --color-text-muted: color-mix(
+    in srgb,
+    var(--color-text) 62%,
+    transparent
+  ); /* teks sekunder = opasitas teks utama */
+  --color-border: #e5e5e0;
+  --color-success: #2e7d5b;
+  --color-warning: #94620f;
+  --color-danger: #be4560;
+
+  /* turunan fungsional */
+  --color-on-primary: #ffffff;
+  --color-on-accent: #3f3416;
+  --color-hover: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  --color-selected: var(--color-primary-soft);
+  --color-overlay: rgba(40, 40, 58, 0.45);
+  --color-skeleton: color-mix(in srgb, var(--color-text) 8%, transparent);
+  --color-hero-a: #8585d9;
+  --color-hero-b: #5e5ec4;
+  --color-hero-c: #46468f;
+  --color-sidebar: #2f2f52;
+  --color-white: #ffffff;
+
+  /* Tipografi: Inter 700 (tampilan/H1–H2), Roboto 700 (subjudul & label tebal), Roboto 400 (isi) */
+  --font-display:
+    "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-heading:
+    "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-body:
+    "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* tebal garis: standar komponen 1.5px, penekanan 2px */
+  --bw: 2.3px;
+  --bw-strong: 2.4px;
+
+  /* radius: kontrol kecil 8–10, input/tombol 10–14, kartu 14–18, panel/modal 20–24 */
+  --radius-xs: 4px;
+  --radius-sm: 5px;
+  --radius-md: 14px;
+  --radius-lg: 9px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(40, 40, 58, 0.05);
+  --shadow-md: 0 6px 20px rgba(40, 40, 58, 0.07);
+
+  --t: 180ms;
+  --t-fast: 160ms;
+  --t-slow: 220ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* skala jarak 4/8px */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* badge/chip solid (tidak transparan) */
+  --badge-success-bg: #ddf1e6;
+  --badge-success-fg: #1f6b49;
+  --badge-warning-bg: #f6ebcb;
+  --badge-warning-fg: #7a5a12;
+  --badge-danger-bg: #f9dde3;
+  --badge-danger-fg: #a12c48;
+  --badge-digital-bg: #e8e6fa;
+  --badge-digital-fg: #46468f;
+  --badge-physical-bg: #eceae4;
+  --badge-physical-fg: #55534b;
+  --color-cover-bg: #efeef8;
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --header-h: 64px;
+  --header-h-compact: 52px;
+  --bottomnav-h: 60px;
+  --content-max: 1240px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-raised: #000000;
+  --color-primary: #a1a1eb;
+  --color-primary-strong: #a1a1eb;
+  --color-primary-deep: #c9c9f6;
+  --color-primary-soft: #34344d;
+  --color-secondary: #7778bb;
+  --color-accent: #d9c28e;
+  --color-text: #ffffff;
+  --color-text-muted: color-mix(in srgb, var(--color-text) 68%, transparent);
+  --color-border: #494943;
+  --color-success: #66c79f;
+  --color-warning: #e3bd70;
+  --color-danger: #f08ba0;
+
+  --color-on-primary: #181827;
+  --color-on-accent: #2a2410;
+  --color-hover: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --color-selected: var(--color-primary-soft);
+  --color-overlay: rgba(10, 10, 20, 0.62);
+  --color-skeleton: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --color-hero-a: #34344d;
+  --color-hero-b: #2b2b43;
+  --color-hero-c: #222237;
+  --color-sidebar: #1e1e31;
+  --badge-success-bg: #1f3b30;
+  --badge-success-fg: #8eddb9;
+  --badge-warning-bg: #433a1e;
+  --badge-warning-fg: #eacb85;
+  --badge-danger-bg: #472531;
+  --badge-danger-fg: #f5a3b5;
+  --badge-digital-bg: #34344d;
+  --badge-digital-fg: #c9c9f6;
+  --badge-physical-bg: #2d2d2a;
+  --badge-physical-fg: #d4d2ca;
+  --color-cover-bg: #1b1b24;
+  --glass-bg: rgba(20, 20, 32, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+}

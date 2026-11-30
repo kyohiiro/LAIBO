@@ -1,0 +1,7 @@
+{
+  "name": "laibo-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototype LAIBO (data demo) — vanilla HTML/CSS/JS, tanpa dependensi",
+  "scripts": { "start": "python3 -m http.server 8000" }
+}
