@@ -195,7 +195,7 @@
   border: var(--bw) solid var(--color-border);
   font-weight: 700;
   color: var(--color-text);
-  font-size: 13px;
+  font-size: 12px;
 }
 .shortcut:hover {
   text-decoration: none;

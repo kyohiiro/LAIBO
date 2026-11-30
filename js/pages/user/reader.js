@@ -41,9 +41,9 @@
           <button type="button" class="icon-btn" id="rSet" aria-label="Pengaturan baca">${icon("type")}</button>
           <button type="button" class="icon-btn" id="rInfo" aria-label="Informasi masa pinjam">${icon("info")}</button></header>
         <div class="reader-stage"><article class="reader-page" id="rPage" tabindex="0" aria-live="polite" aria-label="Halaman bacaan"></article></div>
-        <footer class="reader-foot"><button type="button" class="btn btn-secondary btn-sm" id="rPrev" aria-label="Halaman sebelumnya">${icon("chevron-left", 16)} Sebelumnya</button>
+        <footer class="reader-foot"><button type="button" class="btn btn-secondary btn-sm" id="rPrev" aria-label="Halaman sebelumnya">${icon("chevron-left", 16)} Kembali</button>
           <div class="progress" role="progressbar" aria-label="Progres baca" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rBar"><span style="width:0"></span></div><span class="pg-label" id="rLabel"></span>
-          <button type="button" class="btn btn-sm" id="rNext" aria-label="Halaman berikutnya">Berikutnya ${icon("chevron-right", 16)}</button></footer></div>`;
+          <button type="button" class="btn btn-sm" id="rNext" aria-label="Halaman berikutnya">Lanjut ${icon("chevron-right", 16)}</button></footer></div>`;
     },
     mount(el, ctx) {
       const t = svc.tx(ctx.params.id);
