@@ -15,11 +15,15 @@
 
     <meta property="og:title" content="LAIBO" />
     <meta property="og:description" content="Your Library, Anywhere" />
-    <meta property="image" content="assets/icons/preview.png" />
+    <meta
+      property="og:image"
+      content="https://laibo.vercel.app/assets/icons/LAIBO.png"
+    />
+    <meta property="og:url" content="https://laibo.vercel.app" />
     <meta property="og:type" content="website" />
 
     <title>LAIBO</title>
-    <!-- Font opsional: jika tidak termuat (offline), antarmuka memakai font sistem. -->
+
     <link rel="icon" type="image/svg+xml" href="assets/icons/LAIBO.png" />
     <link
       rel="icon"
@@ -27,7 +31,7 @@
       sizes="32x32"
       href="assets/icons/favicon-32.png"
     />
-    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="assets/icons/LAIBO.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -41,7 +45,6 @@
     <link rel="stylesheet" href="css/user.css" />
     <link rel="stylesheet" href="css/admin.css" />
     <script>
-      /* terapkan tema lebih awal agar tidak berkedip */
       try {
         var p = JSON.parse(localStorage.getItem("laibo.prefs.v1") || "{}");
         var t = p.theme || "light";
