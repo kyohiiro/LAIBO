@@ -20,14 +20,14 @@ Dibuat sebagai pemenuhan tugas akhir mata kuliah Pengantar Teknologi informasi y
 
 # kelompok 6
 
-|        Nama Anggota        |      NIM       |
-| :------------------------: | :------------: |
-|        Afi Canessya        | 09021282631071 |
-|    Nayla Mufida Rachman    | 09021282631075 |
+| Nama Anggota               |      NIM       |
+| :------------------------- | :------------: |
+| Afi Canessya               | 09021282631071 |
+| Nayla Mufida Rachman       | 09021282631075 |
 | M. Brilliant Faezanu Akbar | 09021282631117 |
-|       M. Dava Amerta       | 09021282631109 |
-|   M. Satria Firjatullah    | 09021282631100 |
-|    Sayyid Naufal Amani     | 09021282631103 |
+| M. Dava Amerta             | 09021282631109 |
+| M. Satria Firjatullah      | 09021282631100 |
+| Sayyid Naufal Amani        | 09021282631103 |
 
 Program studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Sriwijaya Tahun 2026.
 
