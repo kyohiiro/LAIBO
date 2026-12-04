@@ -1,31 +1,35 @@
-# LAIBO — Perpustakaan Digital & Fisik
+# LAIBO — Perpustakaan Hybrid Digital & Fisik
 
-Prototype web perpustakaan LAIBO dengan antarmuka **anggota** dan **pengelola (Petugas/Administrator)**, dibuat sesuai `docs/LAIBO_Blueprint_Prototype.md`. Seluruh data dan transaksi adalah **simulasi** di browser; tidak ada backend, database, API eksternal, atau autentikasi sungguhan.
+Prototype web perpustakaan LAIBO dengan antarmuka **anggota** dan **pengelola (Petugas/Administrator)**. Seluruh data dan transaksi adalah **simulasi** di browser, tidak ada backend, database, API eksternal, atau autentikasi sungguhan.
 
 ## Teknologi
 
 - HTML5, CSS3 (token tema terang/gelap), JavaScript vanilla (skrip klasik, namespace `window.LAIBO`)
 - Router hash (`#/rute`), penyimpanan `localStorage` untuk data demo & preferensi
 - Tanpa framework, tanpa dependensi, tanpa langkah build
-- Font Inter (700), Poppins (400/500/700 + miring 400), dan DotGothic16 (wordmark) dimuat opsional dari Google Fonts; offline memakai font sistem
-
-## Persyaratan
-
-Hanya browser modern (Chrome, Edge, Firefox, Safari). Opsional: ekstensi **Live Server** di VS Code, atau Python 3 / Node.js untuk server statis.
-
-## Membuka & menjalankan
-
-**VS Code:** File → Open Folder… → pilih folder `LAIBO`. Lalu salah satu:
-
-1. Klik kanan `index.html` → **Open with Live Server** (ekstensi direkomendasikan otomatis), atau
-2. Terminal VS Code: `python3 -m http.server 8000` (atau `npm start`), buka http://localhost:8000, atau
-3. Klik dua kali `index.html` untuk membukanya langsung (file://) — berfungsi tanpa server.
 
 **Akses cepat**
 
 - Anggota: tombol _Masuk sebagai Anggota_ di `#/masuk`.
 - Pengelola: `#/pengelola/masuk` → _Masuk sebagai Petugas_ / _Masuk sebagai Administrator_ (tanpa kredensial).
 - Setel ulang data: Pengaturan pengelola → _Setel Ulang Data_.
+
+## Tujuan Project
+
+Dibuat sebagai pemenuhan tugas akhir mata kuliah Pengantar Teknologi informasi yang dibimbing oleh dosen pengampu Ibu Iin Seprina, M. Kom.
+
+# kelompok 6
+
+|        Nama Anggota        |      NIM       |
+| :------------------------: | :------------: |
+|        Afi Canessya        | 09021282631071 |
+|    Nayla Mufida Rachman    | 09021282631075 |
+| M. Brilliant Faezanu Akbar | 09021282631117 |
+|       M. Dava Amerta       | 09021282631109 |
+|   M. Satria Firjatullah    | 09021282631100 |
+|    Sayyid Naufal Amani     | 09021282631103 |
+
+Program studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Sriwijaya Tahun 2026.
 
 ## Folder utama
 
