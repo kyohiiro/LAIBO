@@ -101,11 +101,11 @@
 
   function chips(q) {
     const out = [];
-    const add = (key, label, val) =>
+    const add = (key, label, val, lead = "") =>
       out.push(
-        `<button type="button" class="chip chip-soft" data-rm="${key}" data-rmv="${u.esc(val || "")}" aria-label="Hapus filter ${u.esc(label)}">${u.esc(label)} ${icon("x", 14)}</button>`,
+        `<button type="button" class="chip chip-soft" data-rm="${key}" data-rmv="${u.esc(val || "")}" aria-label="Hapus filter ${u.esc(label)}">${lead}${u.esc(label)} ${icon("x", 14)}</button>`,
       );
-    csv(q.kat).forEach((k) => add("kat", k, k));
+    csv(q.kat).forEach((k) => add("kat", k, k, L.catIconSvg(k, 15)));
     csv(q.jenis).forEach((k) =>
       add("jenis", k === "digital" ? "Digital" : "Fisik", k),
     );
@@ -150,7 +150,7 @@
         L.router.setQuery(Object.assign({ n: "" }, patch));
         L.router.refresh();
       };
-      let first = !ctx.refresh;
+      let first = !ctx.refresh && !ctx.restore; // saat dikembalikan lewat Kembali, tampilkan hasil langsung agar gulir bisa dipulihkan
 
       function paint() {
         const list = compute(q);
@@ -165,7 +165,7 @@
           : "";
         if (!list.length) {
           results.innerHTML = c.empty({
-            icon: "search",
+            icon: "search-off",
             title: "Koleksi tidak ditemukan",
             text: q.q
               ? `Tidak ada hasil untuk “${u.esc(q.q)}”${nF ? " dengan filter yang dipilih" : ""}. Periksa ejaan, gunakan kata kunci yang lebih umum, atau kurangi filter.`
@@ -256,14 +256,15 @@
             `<option value="${u.esc(o)}"${o === (val || "") ? " selected" : ""}>${o || "Semua"}</option>`,
         )
         .join("")}</select></div>`;
-    const cbs = (name, items, picked) =>
-      `<div class="filter-checks">${items.map(([v, l]) => `<label class="check"><input type="checkbox" name="${name}" value="${u.esc(v)}"${picked.includes(v) ? " checked" : ""}><span>${u.esc(l)}</span></label>`).join("")}</div>`;
+    const cbs = (name, items, picked, lead) =>
+      `<div class="filter-checks">${items.map(([v, l]) => `<label class="check"><input type="checkbox" name="${name}" value="${u.esc(v)}"${picked.includes(v) ? " checked" : ""}>${lead ? lead(v) : ""}<span>${u.esc(l)}</span></label>`).join("")}</div>`;
     const years = pool.map((b) => b.publishedYear).filter(Boolean);
     const body = `<form id="filterForm">
       <div class="filter-group"><h4>Genre/kategori</h4>${cbs(
         "kat",
         L.CATEGORIES.map((k) => [k, k]),
         csv(q.kat),
+        (k) => L.catIconSvg(k, 16, 'class="cat-ico"'),
       )}</div>
       <div class="filter-group"><h4>Jenis koleksi</h4>${cbs(
         "jenis",

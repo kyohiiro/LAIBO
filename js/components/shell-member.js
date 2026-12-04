@@ -1,7 +1,8 @@
 /* Kerangka area anggota: header (desktop & mobile), panel pencarian, bottom navigation */
 (function (L) {
   const u = L.u,
-    icon = L.icon;
+    icon = L.icon,
+    duo = L.iconDuo; // outline; varian filled muncul saat item aktif
   L.shells = L.shells || {};
   const TRENDING = ["Misteri", "Pemrograman web", "Batik"]; // maksimal tiga pencarian populer
 
@@ -23,8 +24,8 @@
           </form>
           <div class="m-actions">
             <button type="button" class="icon-btn" data-theme-toggle aria-label="Ganti tema terang/gelap" title="Ganti tema">${icon("moon")}</button>
-            <a class="icon-btn only-desktop" href="#/wishlist" data-nav="wishlist" aria-label="Wishlist" title="Wishlist">${icon("heart")}</a>
-            <a class="icon-btn" href="#/notifikasi" data-nav="notifikasi" aria-label="Notifikasi" title="Notifikasi">${icon("bell")}<span class="dot hidden" id="notifDot" aria-hidden="true">0</span></a>
+            <a class="icon-btn only-desktop" href="#/wishlist" data-nav="wishlist" aria-label="Wishlist" title="Wishlist">${duo("heart")}</a>
+            <a class="icon-btn" href="#/notifikasi" data-nav="notifikasi" aria-label="Notifikasi" title="Notifikasi">${duo("bell")}<span class="dot hidden" id="notifDot" aria-hidden="true">0</span></a>
             <div class="menu-wrap only-desktop">
               <button type="button" class="icon-btn" id="acctBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Menu akun" title="Akun">${icon("user")}</button>
               <div class="menu hidden" id="acctMenu" role="menu"></div>
@@ -35,10 +36,10 @@
       <div id="suspendBanner"></div>
       <main id="main" class="m-main" tabindex="-1"></main>
       <nav class="bottom-nav" aria-label="Navigasi bawah">
-        <a href="#/beranda" data-nav="beranda">${icon("home", 22)}<span>Beranda</span></a>
-        <a href="#/cari" data-nav="cari">${icon("search", 22)}<span>Cari</span></a>
-        <a href="#/rak" data-nav="rak">${icon("shelf", 22)}<span>Rak Saya</span></a>
-        <a href="#/akun" data-nav="akun">${icon("user", 22)}<span>Akun</span></a>
+        <a href="#/beranda" data-nav="beranda">${duo("home", 22)}<span>Beranda</span></a>
+        <a href="#/cari" data-nav="cari">${duo("search", 22)}<span>Cari</span></a>
+        <a href="#/rak" data-nav="rak">${duo("shelf", 22)}<span>Rak Saya</span></a>
+        <a href="#/akun" data-nav="akun">${duo("user", 22)}<span>Akun</span></a>
       </nav>`;
     document.body.classList.add("has-bottomnav");
     wire(root);
@@ -51,19 +52,24 @@
       panel = u.$("#searchPanel", root);
     /* header mengecil saat digulir, dengan histeresis agar tidak berkedip */
     let compact = false;
-    window.addEventListener(
-      "scroll",
-      () => {
-        const y = window.scrollY;
-        if (!compact && y > 90) {
-          compact = true;
-          header.classList.add("is-compact");
-        } else if (compact && y < 24) {
-          compact = false;
-          header.classList.remove("is-compact");
-        }
-      },
-      { passive: true },
+    const syncCompact = (y, instant) => {
+      const want = compact ? !(y < 24) : y > 90;
+      if (want === compact) return;
+      compact = want;
+      if (instant) {
+        /* lompatan gulir (kembali/maju): terapkan tanpa transisi agar tinggi header
+           sudah final sebelum posisi gulir dipulihkan */
+        header.classList.add("is-snap");
+        header.classList.toggle("is-compact", compact);
+        header.getBoundingClientRect();
+        requestAnimationFrame(() => header.classList.remove("is-snap"));
+      } else header.classList.toggle("is-compact", compact);
+    };
+    window.addEventListener("scroll", () => syncCompact(window.scrollY), {
+      passive: true,
+    });
+    window.addEventListener("laibo:prescroll", (e) =>
+      syncCompact(e.detail.y, true),
     );
 
     let backdrop = null;

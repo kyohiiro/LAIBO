@@ -594,6 +594,11 @@
 .m-header.is-compact .m-header-inner {
   height: var(--header-h-compact);
 }
+/* lompatan gulir (Kembali/Maju): ukuran header langsung final, tanpa transisi */
+.m-header.is-snap,
+.m-header.is-snap * {
+  transition: none !important;
+}
 .logo {
   font-family: var(--font-pixel);
   font-weight: 400;

@@ -110,7 +110,7 @@
         </section>
 
         <section class="section" aria-labelledby="catT">${c.sectionHead("Jelajahi Kategori").replace("<h2>", '<h2 id="catT">')}
-          <div class="cat-grid">${cats.map((x) => `<a class="cat-tile" href="#/cari?kat=${encodeURIComponent(x.k)}"><span class="ci">${icon(L.catIcon[x.k] || "book", 20)}</span><span>${u.esc(x.k)}<small>${x.n} judul</small></span></a>`).join("")}</div></section>
+          <div class="cat-grid">${cats.map((x) => `<a class="cat-tile" href="#/cari?kat=${encodeURIComponent(x.k)}"><span class="ci">${L.catIconSvg(x.k, 20)}</span><span>${u.esc(x.k)}<small>${x.n} judul</small></span></a>`).join("")}</div></section>
 
         <section class="section" aria-labelledby="newT">${c.sectionHead("Koleksi Terbaru", "#/cari?sort=terbaru").replace("<h2>", '<h2 id="newT">')}${c.mosaic(newest, "Koleksi terbaru")}</section>
       </div>`;

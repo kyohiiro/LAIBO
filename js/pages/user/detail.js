@@ -126,7 +126,14 @@
       b.publishedYear && ["Tahun terbit", b.publishedYear],
       b.isbn && ["ISBN", b.isbn],
       b.eisbn && ["e-ISBN", b.eisbn],
-      ["Kategori", b.categories.join(", ")],
+      [
+        "Kategori",
+        {
+          html: b.categories
+            .map((k) => L.catIconSvg(k, 16, 'class="cat-ico"') + u.esc(k))
+            .join(", "),
+        },
+      ],
       ["Bidang ilmu", b.field],
       ["Bahasa", b.language],
       b.pages && ["Jumlah halaman", b.pages],
@@ -140,7 +147,7 @@
       ],
       b.digital && ["Ukuran file (digital)", b.digital.fileSizeMB + " MB"],
     ].filter(Boolean);
-    return `<dl class="kv">${rows.map((r) => `<dt>${r[0]}</dt><dd>${u.esc(r[1])}</dd>`).join("")}</dl>
+    return `<dl class="kv">${rows.map((r) => `<dt>${r[0]}</dt><dd>${r[1] && r[1].html ? r[1].html : u.esc(r[1])}</dd>`).join("")}</dl>
       <div class="citation-box"><strong>Sitasi (APA 7)</strong><p class="mb-1" id="citeText" style="margin-top:4px">${u.esc(apa(b))}</p><button type="button" class="btn btn-secondary btn-sm" id="copyCite">${icon("copy", 16)} Salin Sitasi</button> </div>`;
   }
   function tabReviews(b) {
@@ -202,7 +209,7 @@
             <h1>${u.esc(b.title)}</h1>
             <p style="font-size:16px;margin-bottom:8px">oleh <strong>${u.esc(b.author)}</strong></p>
             <div class="detail-meta"><span class="rating">${c.stars(b.rating)} ${b.rating.toFixed(1)} <span class="muted" style="font-weight:400">(${b.ratingCount} ulasan)</span></span><span class="sep"></span><span>${b.publishedYear}</span><span class="sep"></span><span>${b.pages} hlm</span></div>
-            <div class="chip-row mb-1">${b.categories.map((k) => `<a class="chip chip-soft" href="#/cari?kat=${encodeURIComponent(k)}">${u.esc(k)}</a>`).join("")}</div>
+            <div class="chip-row mb-1">${b.categories.map((k) => `<a class="chip chip-soft" href="#/cari?kat=${encodeURIComponent(k)}">${L.catIconSvg(k, 15)}${u.esc(k)}</a>`).join("")}</div>
             <div class="row wrap" style="margin:10px 0 4px"><span class="label-sm">Status:</span>${ui.badge(a.label, a.tone)} ${c.formatChips(b)}
               <button type="button" class="btn btn-secondary btn-sm" data-wish="${b.id}" aria-pressed="${wished}" style="margin-left:auto">${icon("heart", 18)} ${wished ? "Tersimpan di Wishlist" : "Simpan ke Wishlist"}</button></div>
             <section class="acquire" aria-label="Cara memperoleh">${accordion(digitalCard(b, m), "digital")}${accordion(physCard(b, m), "physical")}</section>

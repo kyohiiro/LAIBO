@@ -6,6 +6,115 @@
   let idx = 0,
     lastIdx = null; // posisi riwayat dalam aplikasi (untuk tombol kembali)
 
+  /* ---------- Pemulihan posisi gulir per entri riwayat ----------
+     Browser tidak bisa memulihkan gulir sendiri karena halaman dirender ulang
+     lewat JS (dan sebagian kontennya muncul belakangan), jadi pemulihan diatur
+     di sini: setiap entri riwayat (history.state.i) menyimpan posisi gulirnya
+     sendiri, lalu dipulihkan segera setelah halaman terpasang. */
+  try {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  } catch (e) {
+    /* abaikan */
+  }
+  const SKEY = "laibo.scroll.v1";
+  let saved = {};
+  try {
+    saved = JSON.parse(sessionStorage.getItem(SKEY) || "{}") || {};
+  } catch (e) {
+    saved = {};
+  }
+  let curKey = null, // entri yang sedang tampil (null selama transisi render)
+    curHash = null,
+    stopRestore = null;
+
+  function persist() {
+    try {
+      const ks = Object.keys(saved)
+        .map(Number)
+        .sort((a, b) => a - b);
+      while (ks.length > 80) delete saved[ks.shift()];
+      sessionStorage.setItem(SKEY, JSON.stringify(saved));
+    } catch (e) {
+      /* abaikan */
+    }
+  }
+  /* gulir tanpa animasi (html memakai scroll-behavior: smooth) */
+  function jump(y) {
+    const el = document.documentElement,
+      prev = el.style.scrollBehavior;
+    el.style.scrollBehavior = "auto";
+    /* header yang mengecil memengaruhi tinggi halaman: sesuaikan dulu, baru gulir */
+    window.dispatchEvent(new CustomEvent("laibo:prescroll", { detail: { y } }));
+    window.scrollTo(0, y);
+    el.style.scrollBehavior = prev;
+  }
+  function snapshot() {
+    if (curKey == null) return;
+    const e = saved[curKey] || (saved[curKey] = {});
+    e.h = curHash;
+    e.y = Math.round(window.scrollY);
+    const rails = document.querySelectorAll("#app .page .rail");
+    e.x = rails.length
+      ? Array.from(rails, (r) => Math.round(r.scrollLeft))
+      : [];
+  }
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking || curKey == null || stopRestore) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        if (curKey == null || stopRestore) return;
+        const e = saved[curKey] || (saved[curKey] = {});
+        e.h = curHash;
+        e.y = Math.round(window.scrollY);
+      });
+    },
+    { passive: true },
+  );
+  window.addEventListener("pagehide", () => {
+    snapshot();
+    persist();
+  });
+
+  /* Pulihkan gulir ke entri `e`. Dipasang sinkron sebelum paint pertama; jika
+     tinggi halaman belum cukup (gambar/font/konten susulan), diulang setiap kali
+     ukuran halaman berubah, dan berhenti begitu pengguna menggulir sendiri. */
+  function applyRestore(e, page) {
+    const INPUTS = ["wheel", "touchstart", "keydown", "pointerdown"];
+    let ro = null,
+      cap = null,
+      done = false;
+    const apply = () => {
+      if (e.x && e.x.length)
+        page.querySelectorAll(".rail").forEach((r, i) => {
+          if (e.x[i]) r.scrollLeft = e.x[i];
+        });
+      jump(e.y);
+    };
+    const stop = () => {
+      if (done) return;
+      done = true;
+      if (ro) ro.disconnect();
+      clearTimeout(cap);
+      INPUTS.forEach((t) => window.removeEventListener(t, stop, true));
+      if (stopRestore === stop) stopRestore = null;
+    };
+    apply();
+    if (typeof ResizeObserver === "undefined") return;
+    stopRestore = stop;
+    INPUTS.forEach((t) =>
+      window.addEventListener(t, stop, { capture: true, passive: true }),
+    );
+    ro = new ResizeObserver(() => {
+      if (!done && page.isConnected) apply();
+    });
+    ro.observe(page);
+    cap = setTimeout(stop, 2500); // batas pengaman, bukan penundaan
+  }
+
   router.add = function (path, def) {
     const keys = [];
     const re = new RegExp(
@@ -50,6 +159,8 @@
     });
     const qs = new URLSearchParams(q).toString();
     history.replaceState({ i: idx }, "", "#" + path + (qs ? "?" + qs : ""));
+    curHash = location.hash;
+    if (saved[idx]) saved[idx].h = curHash;
   };
 
   function homeFor(sess) {
@@ -60,11 +171,21 @@
     const root = document.getElementById("app");
     const { path, query } = router.parse();
     const sess = L.store.session();
+    snapshot(); // simpan gulir entri yang akan ditinggalkan
+    curKey = null;
+    if (stopRestore) stopRestore();
     const hs = history.state; // beri nomor pada setiap entri riwayat baru
-    if (hs && typeof hs.i === "number") idx = hs.i;
-    else {
+    let traversal = false; // true = kembali/maju/muat ulang ke entri yang sudah ada
+    if (hs && typeof hs.i === "number") {
+      traversal = lastIdx == null || hs.i !== lastIdx;
+      idx = hs.i;
+    } else {
       idx = lastIdx == null ? 0 : lastIdx + 1;
       history.replaceState({ i: idx }, "", location.href);
+      /* navigasi baru memangkas cabang "maju": buang gulir entri yang sudah tak ada */
+      Object.keys(saved).forEach((k) => {
+        if (Number(k) >= idx) delete saved[k];
+      });
     }
     lastIdx = idx;
 
@@ -123,7 +244,17 @@
 
     L.svc.sweep();
 
-    const ctx = { params, query, path, route, refresh: !!opts.keepScroll };
+    const entry = traversal && !opts.keepScroll ? saved[idx] : null;
+    const restore =
+      !!entry && entry.h === location.hash && typeof entry.y === "number";
+    const ctx = {
+      params,
+      query,
+      path,
+      route,
+      refresh: !!opts.keepScroll,
+      restore, // true: halaman sedang dikembalikan lewat Kembali/Maju (lewati skeleton/animasi masuk)
+    };
     if (route.adminOnly && sess.role !== "admin") ctx.denied = true;
 
     const scrollY = window.scrollY;
@@ -157,7 +288,7 @@
     /* masuk halus: transisi penuh untuk navigasi, "mengendap" ringan untuk render ulang di halaman yang sama */
     main.innerHTML =
       '<div class="page ' +
-      (opts.keepScroll ? "page-settle" : "page-enter") +
+      (opts.keepScroll || restore ? "page-settle" : "page-enter") +
       '" data-route="' +
       u.esc(route.path) +
       '">' +
@@ -172,14 +303,17 @@
     }
 
     document.title = (route.title ? route.title + " · " : "") + "LAIBO";
-    if (opts.keepScroll) window.scrollTo(0, scrollY);
+    curHash = location.hash;
+    if (opts.keepScroll) jump(scrollY);
     else {
-      window.scrollTo(0, 0);
+      if (restore) applyRestore(entry, main.firstElementChild);
+      else jump(0);
       if (shell) {
         main.setAttribute("tabindex", "-1");
         main.focus({ preventScroll: true });
       }
     }
+    curKey = idx;
   };
 
   window.addEventListener("hashchange", () => router.render());
