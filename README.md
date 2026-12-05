@@ -4,7 +4,7 @@ Prototype web perpustakaan LAIBO dengan antarmuka **anggota** dan **pengelola (P
 
 ## Teknologi
 
-- HTML5, CSS3 (token tema terang/gelap), JavaScript vanilla (skrip klasik, namespace `window.LAIBO`)
+- HTML5, CSS3, JavaScript vanilla
 - Router hash (`#/rute`), penyimpanan `localStorage` untuk data demo & preferensi
 - Tanpa framework, tanpa dependensi, tanpa langkah build
 
@@ -16,9 +16,9 @@ Prototype web perpustakaan LAIBO dengan antarmuka **anggota** dan **pengelola (P
 
 ## Tujuan Project
 
-Dibuat sebagai pemenuhan tugas project akhir mata kuliah Pengantar Teknologi Informasi yang dibimbing oleh dosen pengampu Ibu Iin Seprina, M. Kom.
+Dibuat sebagai pemenuhan tugas project akhir mata kuliah Pengantar Teknologi Informasi yang dibimbing oleh dosen pengampu **Ibu Iin Seprina, M. Kom.**
 
-# kelompok 6
+## kelompok 3
 
 | Nama Anggota               |      NIM       |
 | -------------------------- | :------------: |
@@ -29,7 +29,7 @@ Dibuat sebagai pemenuhan tugas project akhir mata kuliah Pengantar Teknologi Inf
 | M. Satria Firjatullah      | 09021282631100 |
 | Sayyid Naufal Amani        | 09021282631103 |
 
-Program studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Sriwijaya Tahun 2026.
+**Program studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Sriwijaya Tahun 2026.**
 
 ## Folder utama
 
