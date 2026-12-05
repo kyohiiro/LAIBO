@@ -16,12 +16,12 @@ Prototype web perpustakaan LAIBO dengan antarmuka **anggota** dan **pengelola (P
 
 ## Tujuan Project
 
-Dibuat sebagai pemenuhan tugas akhir mata kuliah Pengantar Teknologi informasi yang dibimbing oleh dosen pengampu Ibu Iin Seprina, M. Kom.
+Dibuat sebagai pemenuhan tugas project akhir mata kuliah Pengantar Teknologi Informasi yang dibimbing oleh dosen pengampu Ibu Iin Seprina, M. Kom.
 
 # kelompok 6
 
 | Nama Anggota               |      NIM       |
-| :------------------------- | :------------: |
+| -------------------------- | :------------: |
 | Afi Canessya               | 09021282631071 |
 | Nayla Mufida Rachman       | 09021282631075 |
 | M. Brilliant Faezanu Akbar | 09021282631117 |
@@ -33,27 +33,25 @@ Program studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Sriwijaya 
 
 ## Folder utama
 
-| Folder                            | Tanggung jawab                                                                     |
-| --------------------------------- | ---------------------------------------------------------------------------------- |
-| `css/`                            | Token desain, dasar, tata letak, komponen, gaya anggota & pengelola                |
-| `js/data/`                        | Data awal: 7 buku (`books.js`), isi reader, ulasan, anggota, transaksi, notifikasi |
-| `assets/images/covers/`           | Cover buku (PNG, 2:3)                                                              |
-| `js/services/`                    | Store localStorage dan aturan bisnis simulasi                                      |
-| `js/components/`                  | Komponen UI dan shell anggota/pengelola                                            |
-| `js/pages/user`, `js/pages/admin` | Halaman antarmuka anggota dan pengelola                                            |
-| `js/utils/`                       | Helper, ikon, sampul SVG, tema                                                     |
-| `assets/`                         | Aset statis (favicon; ikon & sampul lain dibuat lewat JS)                          |
-| `docs/`                           | Blueprint sumber                                                                   |
+| Folder                            | Tanggung jawab                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------ |
+| `css/`                            | Token desain, dasar, tata letak, komponen, gaya anggota & pengelola            |
+| `js/data/`                        | Data: 31 buku (`books.js`), isi reader, ulasan, anggota, transaksi, notifikasi |
+| `assets/images/covers/`           | Cover buku (PNG, 2:3)                                                          |
+| `js/services/`                    | Store localStorage dan aturan simulasi                                         |
+| `js/components/`                  | Komponen UI dan shell anggota/pengelola                                        |
+| `js/pages/user`, `js/pages/admin` | Halaman antarmuka anggota dan pengelola                                        |
+| `js/utils/`                       | Helper, icon, sampul SVG, tema                                                 |
+| `assets/icons/tabler`             | Aset statis (icon ui, interaksi)                                               |
+| `docs/`                           | Blueprint sumber                                                               |
 
 ## Catatan & batasan teknis
 
-- Mengelola koleksi: lihat [`PANDUAN-MENGELOLA-KOLEKSI.md`](PANDUAN-MENGELOLA-KOLEKSI.md). Tanggal acuan aplikasi: 27 November 2026 (`L.REF_DATE`); perubahan `books.js`/`reviews.js`/`users.js` otomatis membangun ulang data di browser.
 - Format ID akun `#<peran><MM><DD><YY><urut>` (Administrator 00, Petugas 01, Anggota 11).
-- Semua operasi (pinjam, reservasi, antrean, denda, penangguhan, balasan tiket, ekspor CSV) hanya diproses di browser; bukan transaksi server. Tidak ada email yang dikirim dan tidak ada autentikasi Google/OAuth.
+- Semua operasi (pinjam, reservasi, antrean, denda, penangguhan, balasan tiket, ekspor CSV) hanya diproses di browser, bukan transaksi server. Tidak ada email yang dikirim dan tidak ada autentikasi Google/OAuth.
 - `localStorage` hanya menyimpan data aplikasi non-sensitif, preferensi, dan sesi (peran + ID). Tidak ada kata sandi atau token.
-- Batas 5 percobaan masuk pengelola hanyalah simulasi antarmuka.
-- Angka kebijakan peminjaman adalah nilai awal yang dapat diubah Administrator; judul, penerbit, dan isi reader adalah karya fiktif orisinal; ISBN dikosongkan.
-- Izin Petugas vs Administrator hanya ditegakkan di antarmuka; produk nyata harus menegakkannya di server.
+- Angka kebijakan peminjaman adalah nilai awal yang dapat diubah Administrator.
+- Judul, penerbit, dan isi reader adalah karya asli yang kami hanya mengambil data identitas bukunya. Untuk isi pada halaman reader sendiri murni kalimat yang kami kembangkan dari deskripsi cerita buku(sebagai contoh).
 
 ## Struktur proyek
 
@@ -66,7 +64,7 @@ LAIBO/
 │   ├── icons/  # Ikon situs
 │   │   └── favicon.svg  # Favicon
 │   └── images/
-│       └── covers/  # 7 cover buku (PNG 600×900)
+│       └── covers/  # 31 cover buku (PNG 600×900)
 ├── css/  # Gaya
 │   ├── admin.css  # Halaman pengelola
 │   ├── base.css  # Reset & gaya dasar
