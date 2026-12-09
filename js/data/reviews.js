@@ -58,7 +58,7 @@
         text: "Lebih better buku ini daripada misteri yang kemarin aku baca wkwk.",
       },
       {
-        name: "Ahmad Pake Raihansyah",
+        name: "Fardad Sudah Imo",
         rating: 4,
         date: "2026-11-21",
         text: "Tersangkanya banyak banget, sempet salah tebak tiga kali.",
@@ -162,7 +162,7 @@
         text: "Aku coba trik kebiasaan dua menitnya, ternyata beneran kepake.",
       },
       {
-        name: "Ahmad Pake Raihansyah",
+        name: "Fardad Sudah Imo",
         rating: 4,
         date: "2026-11-22",
         text: "Isinya bagus, cuma beberapa bab agak mirip satu sama lain.",
@@ -254,7 +254,7 @@
     ],
     "book-010": [
       {
-        name: "Ahmad Pake Raihansyah",
+        name: "Fardad Sudah Imo",
         rating: 4,
         date: "2026-11-20",
         text: "Bagus banget, cuma beberapa bab mirip satu sama lain.",
@@ -366,7 +366,7 @@
     ],
     "book-015": [
       {
-        name: "Ahmad Pake Raihansyah",
+        name: "Fardad Sudah Imo",
         rating: 5,
         date: "2026-11-21",
         text: "Worth it banget, tiap bab bikin penasaran.",
@@ -398,7 +398,7 @@
         text: "Mantap, aku suka cara ceritanya ngalir pelan tapi bikin penasaran.",
       },
       {
-        name: "Ahmad Pake Raihansyah",
+        name: "Fardad Sudah Imo",
         rating: 4,
         date: "2026-11-24",
         text: "Seru, cuma pengin dialognya lebih banyak.",
@@ -446,7 +446,7 @@
     ],
     "book-019": [
       {
-        name: "Ahmad Pake Raihansyah",
+        name: "Fardad Sudah Imo",
         rating: 5,
         date: "2026-11-20",
         text: "Penjelasannya jelas dan nggak bertele-tele. Mantap.",
@@ -686,7 +686,7 @@
     ],
     "book-031": [
       {
-        name: "Ahmad Pake Raihansyah",
+        name: "Fardad Sudah Imo",
         rating: 5,
         date: "2026-11-24",
         text: "Bahasanya mudah dipahami, cocok buat belajar pelan-pelan.",

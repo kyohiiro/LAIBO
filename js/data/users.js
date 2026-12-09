@@ -74,8 +74,8 @@
       joined: "2026-11-18",
     },
     {
-      name: "Ahmad Pake Raihansyah",
-      email: "raihansykuy@gmail.com",
+      name: "Fardad Sudah Imo",
+      email: "udahImoBlomBos@gmail.com",
       joined: "2026-11-19",
     },
     { name: "Arya Pake y", email: "aryacihuy@gmail.com", joined: "2026-11-20" },

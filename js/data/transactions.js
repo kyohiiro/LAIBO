@@ -233,8 +233,8 @@
       createdAt: HR(-8),
       pickupDeadline: D(1, 16),
     });
-    dig(id("Ahmad Pake Raihansyah"), "book-002", "Aktif", -1);
-    phys(id("Ahmad Pake Raihansyah"), "book-001", "Sedang Dipinjam", {
+    dig(id("Fardad Sudah Imo"), "book-002", "Aktif", -1);
+    phys(id("Fardad Sudah Imo"), "book-001", "Sedang Dipinjam", {
       branch: "TMR",
       createdAt: AT("2026-11-22", 9),
       startAt: AT("2026-11-22", 10),
@@ -270,7 +270,7 @@
       "Tanio Wibu",
       "Sandi Winata",
       "ini Ramzi",
-      "Ahmad Pake Raihansyah",
+      "Fardad Sudah Imo",
       "Rizkip4byt",
       "Fahri Lekku",
       "Riziq Oppaaa",
