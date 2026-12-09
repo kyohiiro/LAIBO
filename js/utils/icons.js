@@ -388,7 +388,7 @@
     Misteri: "spy",
     Romansa: "hearts",
     "Fiksi Ilmiah": "ufo",
-    "Komik & Light Novel": "bubble-text",
+    "Light Novel": "bubble-text",
     Biografi: "user-star",
     "Sains & Teknologi": "atom-2",
     "Sejarah & Budaya": "building-monument",

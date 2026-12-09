@@ -13,15 +13,12 @@ LAIBO adalah prototype web perpustakaan hybrid yang menggabungkan dua layanan da
 - [Fitur Utama](#fitur-utama)
 - [Peran Pengguna & Area Aplikasi](#peran-pengguna--area-aplikasi)
 - [Teknologi](#teknologi)
-- [Prasyarat](#prasyarat)
-- [Menjalankan Aplikasi](#menjalankan-aplikasi)
 - [Arsitektur Aplikasi](#arsitektur-aplikasi)
 - [Struktur Folder](#struktur-folder)
 - [Penjelasan Modul Penting](#penjelasan-modul-penting)
 - [Data & Alur Kerja](#data--alur-kerja)
 - [Mengelola Koleksi](#mengelola-koleksi)
 - [Cakupan Prototype & Batasan Teknis](#cakupan-prototype--batasan-teknis)
-- [Catatan Tambahan](#catatan-tambahan)
 
 ## Tentang LAIBO
 
@@ -85,61 +82,16 @@ Program Studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Sriwijaya,
 | **Petugas**       | Pengelola | `#/pengelola/masuk` | Mengelola koleksi, sirkulasi, reservasi, anggota, dan tiket bantuan.                                    |
 | **Administrator** | Pengelola | `#/pengelola/masuk` | Seluruh akses Petugas, ditambah perubahan kebijakan sirkulasi, manajemen staf, dan penangguhan anggota. |
 
-Rute dilindungi oleh penjaga akses di router: halaman anggota hanya dapat dibuka oleh sesi anggota, halaman `/admin` hanya oleh sesi Petugas atau Administrator, dan `/admin/staf` hanya oleh Administrator.
+Rute dilindungi oleh penjaga akses di router: halaman anggota hanya dapat dibuka oleh sesi anggota, halaman `/admin` hanya oleh sesi Petugas atau Administrator.
 
 ## Teknologi
 
-- **HTML5, CSS3, dan JavaScript vanilla.** Skrip berupa skrip klasik (bukan ES module) dengan namespace global `window.LAIBO`.
+- **HTML5, CSS3, dan JavaScript vanilla.** Skrip berupa skrip klasik (bukan ES module).
 - **Router berbasis hash** (`#/rute`) buatan sendiri di `js/router.js`.
 - **`localStorage` / `sessionStorage`** untuk data demo, preferensi, sesi, dan posisi gulir.
 - **Ikon:** [Tabler Icons](https://tabler.io/icons) v3.55.0 (lisensi MIT). Ikon di-inline di `js/utils/icons.js`; salinan SVG asli ada di `assets/icons/tabler/`.
 - **Font:** DotGothic16, Inter, dan Poppins dari Google Fonts (dimuat lewat `<link>` di `index.html`).
 - Tanpa framework, tanpa dependensi npm, dan tanpa langkah build.
-
-## Prasyarat
-
-- Browser modern (Chrome, Edge, Firefox, atau Safari terbaru).
-- [Visual Studio Code](https://code.visualstudio.com/) dengan ekstensi **Live Server** (`ritwickdey.LiveServer`). Ekstensi ini sudah direkomendasikan di `.vscode/extensions.json`, bersama Prettier (`esbenp.prettier-vscode`).
-- Koneksi internet untuk memuat font Google. Tanpa internet, aplikasi tetap berjalan dengan font cadangan sistem.
-- _Opsional:_ Python 3 jika ingin memakai `npm start` (butuh `npm`) atau menjalankan `python3 -m http.server` secara langsung.
-
-Node.js tidak diperlukan untuk menjalankan aplikasi, dan tidak ada paket yang perlu dipasang.
-
-## Menjalankan Aplikasi
-
-### Opsi 1 — Live Server di VS Code (disarankan)
-
-1. Buka folder `LAIBO` di VS Code (**File → Open Folder…**).
-2. Pasang ekstensi yang direkomendasikan jika VS Code menawarkannya.
-3. Buka `index.html`, lalu klik **Go Live** di kanan bawah status bar (atau klik kanan → **Open with Live Server**).
-4. Browser akan terbuka di `http://127.0.0.1:5500` (port diatur di `.vscode/settings.json`).
-
-### Opsi 2 — Server lokal lewat terminal
-
-Dari folder `LAIBO`:
-
-```bash
-npm start
-# atau, tanpa npm:
-python3 -m http.server 8000
-```
-
-Lalu buka `http://localhost:8000`. Skrip `start` di `package.json` hanya menjalankan `python3 -m http.server 8000`.
-
-### Opsi 3 — Buka langsung
-
-Karena memakai skrip klasik dan router hash, aplikasi juga dapat dibuka langsung dengan membuka `index.html` di browser (`file://`).
-
-### Akses cepat (tanpa kredensial)
-
-| Tujuan                | Langkah                                                                                              |
-| --------------------- | ---------------------------------------------------------------------------------------------------- |
-| Masuk sebagai Anggota | Buka `#/masuk`, lalu klik **Masuk sebagai Anggota**.                                                 |
-| Masuk sebagai Petugas | Buka `#/pengelola/masuk`, lalu klik **Masuk sebagai Petugas**.                                       |
-| Masuk sebagai Admin   | Buka `#/pengelola/masuk`, lalu klik **Masuk sebagai Administrator**.                                 |
-| Setel ulang data demo | Anggota: **Pengaturan → Setel Ulang Data**. Pengelola: **Pengaturan → Data Aplikasi → Setel Ulang**. |
-
-Form email/kata sandi pada halaman masuk anggota hanya memvalidasi format isian, lalu masuk sebagai anggota demo. Form masuk pengelola tidak mengautentikasi apa pun; gunakan tombol akses cepat di atas.
 
 ## Arsitektur Aplikasi
 
@@ -180,15 +132,7 @@ LAIBO adalah _single-page application_ sederhana. `index.html` menyediakan satu 
 
 Setiap halaman adalah objek dengan `render(ctx)` dan, bila perlu, `mount(el, ctx)` serta `unmount()`. Router juga memulihkan posisi gulir saat pengguna menekan Kembali/Maju.
 
-**Daftar rute** (didefinisikan di `js/app.js`):
-
-| Area                      | Rute                                                                                                                                                                                     |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Publik                    | `/splash`, `/masuk`, `/daftar`, `/pengelola/masuk`, `/ketentuan`, `/privasi`                                                                                                             |
-| Anggota                   | `/beranda`, `/cari`, `/buku/:id`, `/rak`, `/wishlist`, `/notifikasi`, `/akun`, `/pengaturan`, `/bantuan`                                                                                 |
-| Reader (tanpa shell)      | `/baca/:id`                                                                                                                                                                              |
-| Pengelola                 | `/admin`, `/admin/katalog`, `/admin/inventaris`, `/admin/sirkulasi`, `/admin/reservasi`, `/admin/anggota`, `/admin/anggota/:id`, `/admin/bantuan`, `/admin/laporan`, `/admin/pengaturan` |
-| Pengelola (Administrator) | `/admin/staf`                                                                                                                                                                            |
+                                                                                                                                                                          |
 
 ## Struktur Folder
 
@@ -366,11 +310,3 @@ Menambah atau mengubah buku dilakukan langsung di file proyek. Petunjuk lengkap 
 - Denda hanya dihitung dan dicatat. Tidak ada pembayaran sungguhan; petugas hanya menandai denda selesai (**Tandai Denda Selesai**).
 - Metadata buku (judul, penulis, penerbit) merujuk pada buku sungguhan, tetapi **isi pada reader adalah teks contoh** yang ditulis tim berdasarkan deskripsi buku, bukan isi asli buku.
 - Nama anggota, email, dan ulasan pada data awal adalah data contoh.
-
-## Catatan Tambahan
-
-- Tidak ada langkah build maupun _test runner_. Pemeriksaan dilakukan dengan membuka aplikasi di browser.
-- Gaya penyuntingan diatur di `.editorconfig` dan `.vscode/settings.json`: UTF-8, akhir baris LF, indentasi 2 spasi.
-- Pada `index.html`, tautan favicon 32×32 mengarah ke `assets/icons/favicon-32.png` yang belum ada di proyek. Favicon lain memakai `assets/icons/LAIBO.png`.
-- Empat berkas sampul belum dipakai oleh data buku: `a-brief-history-indonesia.jpg`, `kami-bukan-sarjana-kertas.jpg`, `langit-mengambil.jpg`, dan `toefl.jpg`.
-- Lisensi ikon Tabler tersedia di `assets/icons/tabler/LICENSE`.

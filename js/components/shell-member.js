@@ -12,7 +12,7 @@
       <a class="skip-link" href="#main" data-skip>Lewati ke konten utama</a>
       <header class="m-header" id="mHeader">
         <div class="container m-header-inner">
-          <a class="logo" href="#/beranda" aria-label="LAIBO — ke Beranda"><span class="logo-dot" aria-hidden="true"></span>LAIBO</a>
+          <a class="logo" href="#/beranda" aria-label="LAIBO — ke Beranda"><span class="logo-dot" aria-hidden="true"></span><span class="logo-text">LAIBO</span><img class="logo-img" src="assets/icons/LAIBO.png" alt="" width="36" height="36" decoding="async" draggable="false"></a>
           <nav class="m-nav" aria-label="Navigasi utama">
             <a href="#/beranda" data-nav="beranda">Beranda</a><a href="#/cari" data-nav="cari">Cari</a><a href="#/rak" data-nav="rak">Rak Saya</a>
           </nav>

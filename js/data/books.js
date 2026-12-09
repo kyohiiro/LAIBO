@@ -87,7 +87,7 @@
     "Misteri",
     "Romansa",
     "Fiksi Ilmiah",
-    "Komik & Light Novel",
+    "Light Novel",
     "Biografi",
     "Sains & Teknologi",
     "Sejarah & Budaya",
@@ -458,7 +458,7 @@
       year: 2014,
       isbn: "9780316315302",
       language: "Inggris",
-      categories: ["Komik & Light Novel", "Fantasi & Petualangan"],
+      categories: ["Light Novel", "Fantasi & Petualangan"],
       field: "Budaya Populer",
       description:
         "Seri light novel isekai karya Tappei Nagatsuki. Subaru Natsuki, pemuda penyendiri yang terseret ke dunia fantasi, menemukan kemampuan kembali ke masa lalu setelah mati, lalu memakainya untuk melindungi Emilia dan orang-orang di sekitarnya.",
@@ -485,7 +485,7 @@
       year: 2022,
       isbn: "99786230049125 ",
       language: "Indonesia",
-      categories: ["Komik & Light Novel", "Romansa"],
+      categories: ["Light Novel", "Romansa"],
       field: "Budaya Populer",
       description:
         "Manga komedi romantis karya Saka Mikami. Rintaro, siswa berpenampilan garang dari sekolah anak nakal, berteman dengan Kaoruko dari akademi putri yang bergengsi, dan kedekatan mereka tumbuh menjadi cinta.",
@@ -512,7 +512,7 @@
       year: 2006,
       isbn: "9784061389083",
       language: "Jepang",
-      categories: ["Komik & Light Novel", "Fantasi & Petualangan"],
+      categories: ["Light Novel", "Fantasi & Petualangan"],
       field: "Budaya Populer",
       description:
         "Light novel empat volume karya Gen Urobuchi, prekuel Fate/stay night. Berlatar Perang Cawan Suci Keempat di Kota Fuyuki, ketika tujuh Master dan Servant legendaris mereka bertarung memperebutkan Cawan Suci.",
@@ -539,7 +539,7 @@
       year: 2014,
       isbn: "9781718361188",
       language: "Inggris",
-      categories: ["Komik & Light Novel", "Misteri"],
+      categories: ["Light Novel", "Misteri"],
       field: "Budaya Populer",
       description:
         "Light novel misteri karya Hyūganatsu. Maomao, putri seorang apoteker yang dijual ke istana, diam-diam menggunakan ilmu pengobatannya untuk memecahkan teka-teki, hingga menarik perhatian Jinshi, kasim berpengaruh di lingkungan kerajaan.",
@@ -567,7 +567,7 @@
       year: 2021,
       isbn: "9781975347857",
       language: "Inggris",
-      categories: ["Komik & Light Novel", "Romansa"],
+      categories: ["Light Novel", "Romansa"],
       field: "Budaya Populer",
       description:
         "Light novel komedi romantis berlatar sekolah menengah di Jepang. Alisa Kujou kerap menggumamkan perasaannya dalam bahasa Rusia, tak sadar bahwa teman sebangkunya, Masachika Kuze, mengerti setiap katanya.",
@@ -594,7 +594,7 @@
       year: 2009,
       isbn: "9784048677608",
       language: "Jepang",
-      categories: ["Komik & Light Novel", "Fiksi Ilmiah"],
+      categories: ["Light Novel", "Fiksi Ilmiah"],
       field: "Budaya Populer",
       description:
         "Volume pertama seri light novel karya Reki Kawahara. Ribuan pemain terkurung di dalam MMORPG realitas virtual, dan satu-satunya jalan keluar adalah menaklukkan 100 lantai dunia permainan, sementara kematian di dalam game berarti kematian sungguhan.",
@@ -842,7 +842,7 @@
       year: 2019,
       isbn: "9781975319236",
       language: "Inggris",
-      categories: ["Komik & Light Novel", "Romansa"],
+      categories: ["Light Novel", "Romansa"],
       field: "Budaya Populer",
       description:
         "Light novel komedi romantis karya Saekisan tentang Amane Fujimiya, siswa SMA yang hidup sendiri, dan Mahiru Shiina, tetangga sekaligus gadis paling dikagumi di sekolah. Sebuah payung di hari hujan membuka kedekatan mereka perlahan.",
@@ -870,7 +870,7 @@
       year: 2021,
       isbn: "9798893734485",
       language: "Inggris",
-      categories: ["Komik & Light Novel", "Romansa"],
+      categories: ["Light Novel", "Romansa"],
       field: "Budaya Populer",
       description:
         "Light novel komedi romantis dari Jepang tentang Nukumizu, siswa SMA yang pendiam, yang mendapati teman sekelasnya, Anna Yanami, ditolak sahabat masa kecilnya. Ia pun terseret dalam lingkaran gadis-gadis yang kisah cintanya tak berujung manis.",
@@ -898,7 +898,7 @@
       year: 2023,
       isbn: "9798891606111",
       language: "Inggris",
-      categories: ["Komik & Light Novel", "Misteri"],
+      categories: ["Light Novel", "Misteri"],
       field: "Budaya Populer",
       description:
         "Novel misteri-horor tentang denah rumah yang ganjil. Seorang penulis cerita okultisme dan arsitek Kurihara menelusuri keanehan tata ruangnya, dari ruang tanpa jendela hingga lorong tersembunyi, dan menemukan sesuatu yang meresahkan.",
