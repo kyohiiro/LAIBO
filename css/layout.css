@@ -579,7 +579,8 @@
   top: 0;
   z-index: 200;
   background: color-mix(in srgb, var(--color-surface) 96%, transparent);
-  border-bottom: 2.7px solid var(--color-border);
+  border-bottom: 2.5px solid
+    color-mix(in srgb, var(--color-surface) 96%, transparent);
   transition:
     background-color var(--t) ease,
     border-color var(--t) ease;

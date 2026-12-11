@@ -1,11 +1,11 @@
-/* LAIBO design tokens — palet lavender (terang & gelap). Semua warna dipusatkan di sini. */
+/* LAIBO design tokens pake palet lavender*/
 :root {
   color-scheme: light;
   --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-raised: #ffffff;
   --color-primary: #8585d9;
-  --color-primary-strong: #5e5ec4; /* isi tombol & tautan (kontras AA dengan teks putih) */
+  --color-primary-strong: #5e5ec4; /* isi tombol & tautan*/
   --color-primary-deep: #46468f; /* teks di atas Primary Soft */
   --color-primary-soft: #e8e6fa;
   --color-secondary: #dcc9ea;
@@ -15,13 +15,13 @@
     in srgb,
     var(--color-text) 62%,
     transparent
-  ); /* teks sekunder = opasitas teks utama */
+  ); /* teks sekunder*/
   --color-border: #e5e5e0;
   --color-success: #2e7d5b;
   --color-warning: #94620f;
   --color-danger: #e60023;
 
-  /* turunan fungsional */
+  /* turunan buat fungsional */
   --color-on-primary: #ffffff;
   --color-on-accent: #3f3416;
   --color-hover: color-mix(in srgb, var(--color-primary) 10%, transparent);

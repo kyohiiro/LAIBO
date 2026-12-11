@@ -111,8 +111,7 @@
     "Teknik & Arsitektur",
   ];
 
-  /* ------------------------------ DAFTAR BUKU ------------------------------
-     Urutan = urutan id. Rating/jumlah ulasan dihitung otomatis dari js/data/reviews.js. */
+  /* ------------------------------ DAFTAR BUKU ------------------------------ */
   L.BOOKS = [
     {
       id: "book-001",

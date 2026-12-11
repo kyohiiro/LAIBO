@@ -30,8 +30,7 @@
     note: "Kebijakan peminjaman",
   };
 
-  /* Daftar anggota (sumber tunggal identitas). `id` hanya diisi untuk ID yang ditetapkan manual;
-     selain itu ID dibuat otomatis dari tanggal bergabung. Pengguna bawaan ("Masuk sebagai Anggota") = demoUser. */
+  /* Daftar anggota*/
   L.ROSTER = [
     {
       id: "#11112272600",

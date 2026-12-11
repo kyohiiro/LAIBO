@@ -2,9 +2,9 @@
 (function (L) {
   const u = L.u,
     icon = L.icon,
-    duo = L.iconDuo; // outline; varian filled muncul saat item aktif
+    duo = L.iconDuo;
   L.shells = L.shells || {};
-  const TRENDING = ["Misteri", "Pemrograman web", "Batik"]; // maksimal tiga pencarian populer
+  const TRENDING = ["Novel", "Pemrograman web", "Prabowo"]; //Karena blom ada database, jadi manual isi trending sama bukunya
 
   function build(root) {
     root.dataset.shell = "member";
