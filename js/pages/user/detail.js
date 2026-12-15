@@ -164,7 +164,7 @@
       cs.some((x) => x.branch === br.id),
     );
     return `<div class="alert ${b.requiresApproval ? "alert-warning" : "alert-success"}">${icon(b.requiresApproval ? "alert" : "check", 18)}<div><strong>${b.physicalInfo.pickupNote}</strong>${b.physicalInfo.accessNote ? "<br>" + u.esc(b.physicalInfo.accessNote) : ""}</div></div>
-      <dl class="kv" style="margin:14px 0"><dt>Kode klasifikasi</dt><dd>${u.esc(b.callNo)}</dd><dt>Batas pengambilan</dt><dd>${p.pickupDays} hari setelah reservasi dikonfirmasi <span class="label-sm">(kebijakan — dapat diubah)</span></dd><dt>Masa pinjam fisik</dt><dd>${p.physicalLoanDays} hari <span class="label-sm">(kebijakan)</span></dd></dl>
+      <dl class="kv" style="margin:14px 0"><dt>Kode klasifikasi</dt><dd>${u.esc(b.callNo)}</dd><dt>Batas pengambilan</dt><dd>${p.pickupDays} hari setelah reservasi dikonfirmasi</dd><dt>Masa pinjam fisik</dt><dd>${p.physicalLoanDays} hari</dd></dl>
       ${branches
         .map(
           (
@@ -211,7 +211,7 @@
             <div class="detail-meta"><span class="rating">${c.stars(b.rating)} ${b.rating.toFixed(1)} <span class="muted" style="font-weight:400">(${b.ratingCount} ulasan)</span></span><span class="sep"></span><span>${b.publishedYear}</span><span class="sep"></span><span>${b.pages} hlm</span></div>
             <div class="chip-row mb-1">${b.categories.map((k) => `<a class="chip chip-soft" href="#/cari?kat=${encodeURIComponent(k)}">${L.catIconSvg(k, 15)}${u.esc(k)}</a>`).join("")}</div>
             <div class="row wrap" style="margin:10px 0 4px"><span class="label-sm">Status:</span>${ui.badge(a.label, a.tone)} ${c.formatChips(b)}
-              <button type="button" class="btn btn-secondary btn-sm" data-wish="${b.id}" aria-pressed="${wished}" style="margin-left:auto">${icon("heart", 18)} ${wished ? "Tersimpan di Wishlist" : "Simpan ke Wishlist"}</button></div>
+              <button type="button" class="btn btn-secondary btn-sm" data-wish="${b.id}" aria-pressed="${wished}" style="margin-left:auto">${icon("heart", 18)} ${wished ? " Tersimpan" : " Wishlist"}</button></div>
             <section class="acquire" aria-label="Cara memperoleh">${accordion(digitalCard(b, m), "digital")}${accordion(physCard(b, m), "physical")}</section>
             <div class="tabs" role="tablist" aria-label="Informasi buku" style="margin-top:18px">${tabs.map((t, i) => `<button type="button" class="tab" role="tab" id="tab-${t[0]}" data-tab="${t[0]}" aria-selected="${i === 0}" aria-controls="panel-${t[0]}" tabindex="${i === 0 ? 0 : -1}">${t[1]}</button>`).join("")}</div>
             <div class="tab-panel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">${tabDesc(b)}</div>
@@ -346,7 +346,7 @@
           .join("")}
         ${brs.length > 1 ? "</fieldset>" : ""}
         <div class="alert ${b.requiresApproval ? "alert-warning" : "alert-info"}">${icon("info", 18)}<div>${b.requiresApproval ? "<strong>Persetujuan petugas diperlukan sebelum reservasi dikonfirmasi.</strong> Status awal: Menunggu Persetujuan." : "<strong>Tidak memerlukan persetujuan khusus.</strong> Status awal: Siap Diambil."}</div></div>
-        <ul class="small" style="margin-top:10px"><li>Reservasi <strong>bukan</strong> berarti buku sudah dipinjam. Peminjaman baru tercatat saat petugas menyerahkan buku.</li><li>Batas pengambilan: ${p.pickupDays} hari setelah dikonfirmasi; masa pinjam ${p.physicalLoanDays} hari <span class="label-sm">(kebijakan — dapat diubah)</span>.</li><li>Pengembalian dilakukan langsung di perpustakaan.</li></ul>`,
+        <ul class="small" style="margin-top:10px"><li>Reservasi <strong>bukan</strong> berarti buku sudah dipinjam. Peminjaman baru tercatat saat petugas menyerahkan buku.</li><li>Batas pengambilan: ${p.pickupDays} hari setelah dikonfirmasi; masa pinjam ${p.physicalLoanDays} hari.</li><li>Pengembalian dilakukan langsung di perpustakaan.</li></ul>`,
       actions: [
         { label: "Batal", variant: "secondary" },
         {

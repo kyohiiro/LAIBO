@@ -16,7 +16,7 @@
     var(--color-text) 62%,
     transparent
   ); /* teks sekunder*/
-  --color-border: #e5e5e0;
+  --color-border: #c8c8c1;
   --color-success: #2e7d5b;
   --color-warning: #94620f;
   --color-danger: #e60023;
@@ -43,7 +43,7 @@
     "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   /* tebal garis: standar komponen 1.5px, penekanan 2px */
-  --bw: 2.3px;
+  --bw: 1.3px;
   --bw-strong: 2.4px;
 
   /* radius: kontrol kecil 8–10, input/tombol 10–14, kartu 14–18, panel/modal 20–24 */

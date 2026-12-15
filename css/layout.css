@@ -694,9 +694,9 @@
   width: 100%;
   height: 44px;
   padding: 0 16px 0 44px;
-  border-radius: var(--radius-pill);
-  border: var(--bw) solid var(--color-border);
-  background: var(--color-bg);
+  border-radius: 12px;
+  border: 1.3px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 30%, transparent);
   color: var(--color-text);
   transition:
     height var(--t) ease,

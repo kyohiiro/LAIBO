@@ -1,4 +1,4 @@
-/* Komponen : tombol, badge, kartu, modal, drawer, form, tab, tabel, dll. */
+/* Komponen: tombol, badge, kartu, modal, drawer, form, tab, tabel, dll. */
 
 /* ---------- Tombol ---------- */
 .btn {
@@ -42,10 +42,17 @@
   color: var(--color-primary-deep);
   border-color: var(--color-border);
 }
+.btn-secondary[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  border: var(--bw) solid var(--color-text);
+}
 .btn-secondary:hover {
   background: var(--color-hover);
   filter: none;
 }
+
 .btn-ghost {
   background: transparent;
   color: var(--color-text);
@@ -387,7 +394,6 @@
 .tabs {
   display: flex;
   gap: 4px;
-  border-bottom: 1px solid var(--color-border);
   overflow-x: auto;
   scrollbar-width: none;
 }

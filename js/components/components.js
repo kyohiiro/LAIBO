@@ -178,9 +178,7 @@
           (on ? "Hapus dari Wishlist: " : "Tambah ke Wishlist: ") + name,
         );
       if (b.classList.contains("btn"))
-        b.innerHTML =
-          icon("heart", 18) +
-          (on ? " Tersimpan di Wishlist" : " Simpan ke Wishlist");
+        b.innerHTML = icon("heart", 18) + (on ? " Tersimpan" : " Wishlist");
     });
   };
 })(window.LAIBO);
