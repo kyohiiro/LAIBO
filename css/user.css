@@ -360,6 +360,7 @@
   border: 1.3px solid var(--color-border);
   border-radius: 11px;
 }
+
 @media (min-width: 640px) {
   .acquire {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -392,6 +393,7 @@
   font-family: var(--font-heading);
   font-weight: 700;
 }
+
 .acq-card .acq-head .icon {
   color: var(--color-primary);
 }
@@ -989,6 +991,7 @@ a.stat-tile:hover {
 @media (max-width: 759px) {
   .acquire {
     grid-template-columns: minmax(0, 1fr);
+    font-size: 12px;
   }
   .acquire > .acq-card + .acq-card {
     border-left: 0;
