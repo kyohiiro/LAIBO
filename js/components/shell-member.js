@@ -19,7 +19,7 @@
           <form class="m-search" id="hdrSearch" role="search" autocomplete="off">
             ${icon("search", 18)}
             <label class="sr-only" for="hdrQ">Cari koleksi</label>
-            <input id="hdrQ" type="search" placeholder="Mau baca apa hari ini?" aria-expanded="false" aria-controls="searchPanel" enterkeyhint="search">
+            <input id="hdrQ" type="search" placeholder="Cari" aria-expanded="false" aria-controls="searchPanel" enterkeyhint="search">
             <div class="search-panel hidden" id="searchPanel" role="region" aria-label="Saran pencarian"></div>
           </form>
           <div class="m-actions">

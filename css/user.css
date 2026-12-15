@@ -137,6 +137,7 @@
     background-color var(--t) ease,
     border-color var(--t) ease;
 }
+
 .cat-tile:hover {
   background: var(--color-hover);
   text-decoration: none;
@@ -1067,5 +1068,8 @@ a.stat-tile:hover {
   .acq-card.no-anim .acq-chev,
   .acq-card.no-anim .acq-toggle::after {
     transition: none !important;
+  }
+  .cat-tile {
+    font-size: 12px;
   }
 }
