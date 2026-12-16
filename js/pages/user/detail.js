@@ -345,7 +345,7 @@
           })
           .join("")}
         ${brs.length > 1 ? "</fieldset>" : ""}
-        <div class="alert ${b.requiresApproval ? "alert-warning" : "alert-info"}">${icon("info", 18)}<div>${b.requiresApproval ? "<strong>Persetujuan petugas diperlukan sebelum reservasi dikonfirmasi.</strong> Status awal: Menunggu Persetujuan." : "<strong>Tidak memerlukan persetujuan khusus.</strong> Status awal: Siap Diambil."}</div></div>
+        <div class="alert ${b.requiresApproval ? "alert-warning" : "alert-info"}">${icon("info", 18)}<div>${b.requiresApproval ? "<strong>Persetujuan petugas diperlukan sebelum reservasi dikonfirmasi.</strong>" : "<strong>Tidak memerlukan persetujuan khusus.</strong>"}</div></div>
         <ul class="small" style="margin-top:10px"><li>Reservasi <strong>bukan</strong> berarti buku sudah dipinjam. Peminjaman baru tercatat saat petugas menyerahkan buku.</li><li>Batas pengambilan: ${p.pickupDays} hari setelah dikonfirmasi; masa pinjam ${p.physicalLoanDays} hari.</li><li>Pengembalian dilakukan langsung di perpustakaan.</li></ul>`,
       actions: [
         { label: "Batal", variant: "secondary" },
