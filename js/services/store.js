@@ -46,7 +46,7 @@
     };
     S.policy = L.u.clone(L.DEFAULT_POLICY);
     S.inspections = [];
-    S.history = { searches: { [ME]: ["Misteri", "Pemrograman web"] } };
+    S.history = { searches: { [ME]: ["Misteri", "Filosofi"] } };
     S.version = STATE_VERSION;
     S.dataSig = dataSig();
     S.clockOffset = L.clock.offset;

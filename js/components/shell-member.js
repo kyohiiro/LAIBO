@@ -4,7 +4,7 @@
     icon = L.icon,
     duo = L.iconDuo;
   L.shells = L.shells || {};
-  const TRENDING = ["Novel", "Pemrograman web", "Prabowo"]; //Karena blom ada database, jadi manual isi trending sama bukunya
+  const TRENDING = ["Novel", "Mie Ayam", "Prabowo"]; //Karena blom ada database, jadi manual isi trending sama bukunya
 
   function build(root) {
     root.dataset.shell = "member";
@@ -116,7 +116,7 @@
         html += `<button type="button" data-q="${u.esc(q)}">${icon("search", 16)}<span>Cari “${u.esc(q)}”</span></button>`;
       } else {
         html +=
-          `<h4>Sedang dicari</h4>` +
+          `<h4>Sedang Trending</h4>` +
           TRENDING.map(
             (t) =>
               `<button type="button" data-q="${u.esc(t)}">${icon("trend", 16)}<span>${u.esc(t)}</span></button>`,
