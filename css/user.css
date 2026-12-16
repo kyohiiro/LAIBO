@@ -357,7 +357,7 @@
   display: grid;
   gap: 0;
   margin: 20px 0 8px;
-  padding: 8px;
+  padding: 12px;
   border: 1.3px solid var(--color-border);
   border-radius: 11px;
 }

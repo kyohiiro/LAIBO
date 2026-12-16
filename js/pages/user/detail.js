@@ -86,7 +86,7 @@
     else
       action = `<button class="btn" data-act="queue-digital">Masuk Antrean</button><span class="small muted">Lisensi sedang habis dipakai.</span>`;
     return `<div class="acq-card"><div class="acq-head">${icon("tablet", 20)} Pinjam Digital ${di.available > 0 ? ui.badge("Tersedia", "success") : ui.badge("Lisensi penuh", "warning")}</div>
-      <ul><li>Lisensi tersedia: <b>${di.available} dari ${di.total}</b></li><li>Masa pinjam: <b>${b.digital.loanDays} hari</b> · dibaca di reader web</li><li>Antrean digital: <b>${di.queue} orang</b></li></ul>${action}</div>`;
+      <ul><li>Lisensi tersedia: <b>${di.available} dari ${di.total}</b></li><li>Masa pinjam: <b>${b.digital.loanDays} hari</b></li><li>Antrean digital: <b>${di.queue} orang</b></li></ul>${action}</div>`;
   }
   function physCard(b, m) {
     if (!b.formats.includes("physical"))
@@ -307,8 +307,8 @@
       title: "Pinjam Digital",
       size: "md",
       body: `<p><strong>${u.esc(b.title)}</strong></p>
-        <dl class="kv" style="margin-bottom:12px"><dt>Jenis</dt><dd>Pinjaman digital — dibaca di reader web LAIBO (tanpa unduhan)</dd><dt>Masa pinjam</dt><dd>${b.digital.loanDays} hari</dd><dt>Tenggat akses</dt><dd>${u.fmtDate(due)}</dd><dt>Kuota Anda</dt><dd>${svc.activeDigital(m.id).length} dari ${p.maxDigital} pinjaman digital aktif <span class="label-sm">(kebijakan)</span></dd></dl>
-        <ul class="small"><li>Konten tidak boleh disalin atau disebarluaskan.</li><li>Akses berakhir otomatis saat masa pinjam habis; Anda dapat mengembalikan lebih awal.</li><li>Hanya satu pengguna per lisensi pada saat yang sama.</li></ul>${ui.simBox("Pinjaman ini hanya dibuat di browser Anda, bukan transaksi server sungguhan.")}`,
+        <dl class="kv" style="margin-bottom:12px"><dt>Jenis</dt><dd>Pinjaman digital</dd><dt>Masa pinjam</dt><dd>${b.digital.loanDays} hari</dd><dt>Tenggat akses</dt><dd>${u.fmtDate(due)}</dd><dt>Kuota Anda</dt><dd>${svc.activeDigital(m.id).length} dari ${p.maxDigital} pinjaman digital aktif</dd></dl>
+        <ul class="small"><li>Konten tidak boleh disalin atau disebarluaskan.</li><li>Akses berakhir otomatis saat masa pinjam habis; Anda dapat mengembalikan lebih awal.</li><li>Hanya satu pengguna per lisensi pada saat yang sama.</li></ul>${ui.simBox("Pinjaman hanya simulasi yh.")}`,
       actions: [
         { label: "Batal", variant: "secondary" },
         {
@@ -401,7 +401,7 @@
       title: "Masuk Antrean",
       size: "sm",
       body: `<p><strong>${u.esc(b.title)}</strong> — antrean ${track === "digital" ? "akses digital" : "buku fisik"}</p><p>Posisi Anda: <strong>${pos}</strong>.</p>
-        <ul class="small"><li>Anda diberi notifikasi saat ${track === "digital" ? "lisensi" : "eksemplar"} tersedia.</li><li>Konfirmasi dalam ${p.queueOfferDays} hari atau giliran diteruskan ke pengantre berikutnya <span class="label-sm">(kebijakan)</span>.</li><li>Anda dapat keluar dari antrean kapan saja dari Rak Saya.</li></ul>${ui.simBox("Antrean hanya dicatat di browser ini.")}`,
+        <ul class="small"><li>Anda diberi notifikasi saat ${track === "digital" ? "lisensi" : "eksemplar"} tersedia.</li><li>Konfirmasi dalam ${p.queueOfferDays} hari atau giliran diteruskan ke pengantre berikutnya.</li><li>Anda dapat keluar dari antrean kapan saja dari Rak Saya.</li></ul>${ui.simBox("Antrean hanya dicatat di browser ini.")}`,
       actions: [
         { label: "Batal", variant: "secondary" },
         {
