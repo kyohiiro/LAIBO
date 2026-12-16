@@ -227,6 +227,184 @@
   align-items: center;
   flex-wrap: wrap;
 }
+
+/* Urutkan: dropdown kustom (daftar opsi <select> bawaan tidak bisa diberi gaya di mobile).
+   Tombol memakai gaya .select yang sama; lebarnya dikunci ke opsi terpanjang (seperti <select> sebelumnya). */
+.sort-dd {
+  position: relative;
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  text-align: left;
+  cursor: pointer;
+}
+.sort-btn .icon {
+  color: var(--color-text-muted);
+  transition: transform var(--t) var(--ease-out);
+}
+.sort-btn[aria-expanded="true"] {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+.sort-btn[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .sort-btn:hover:not([aria-expanded="true"]) {
+    border-color: color-mix(
+      in srgb,
+      var(--color-primary) 55%,
+      var(--color-border)
+    );
+  }
+}
+.sort-btn-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.sort-btn-text > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.sort-cur {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sort-sizer {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sort-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 300;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 32px);
+  max-height: min(60vh, 340px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface-raised);
+  border: var(--bw) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transform-origin: top left;
+  animation: menu-in 200ms var(--ease-out);
+}
+.sort-menu.is-right {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+.sort-menu.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom left;
+}
+.sort-menu.is-leaving {
+  animation: menu-out 130ms var(--ease-in) forwards;
+  pointer-events: none;
+}
+.sort-menu:focus {
+  outline: none;
+}
+.sort-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-fast) ease;
+}
+.sort-opt .icon {
+  color: var(--color-primary-deep);
+  opacity: 0;
+}
+.sort-opt[aria-selected="true"] {
+  font-weight: 700;
+  color: var(--color-primary-deep);
+  background: var(--color-selected);
+}
+.sort-opt[aria-selected="true"] .icon {
+  opacity: 1;
+}
+.sort-opt.is-active:not([aria-selected="true"]) {
+  background: var(--color-hover);
+}
+.sort-menu:focus-visible .sort-opt.is-active {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sort-menu {
+    animation: rm-fade 150ms linear !important;
+  }
+  .sort-menu.is-leaving {
+    animation: fade-out 120ms linear forwards !important;
+  }
+  .sort-btn .icon {
+    transition: none;
+  }
+}
+
+/* Mobile (≤759px): kolom pencarian + tombol Cari tetap satu baris; kontrol Filter + Urutkan muat tanpa membungkus.
+   Penyebab sebelumnya: flex-basis 260px pada .search-box + flex-wrap membuat tombol Cari turun ke baris baru
+   di layar < ~375px, dan <select> selalu selebar opsi terpanjang (231px) sehingga mendorong Urutkan ke baris baru. */
+@media (max-width: 759px) {
+  .search-bar-page {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .search-bar-page .search-box {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .search-bar-page .search-box input {
+    text-overflow: ellipsis;
+  }
+  .search-bar-page > .btn {
+    flex: none;
+  }
+  .result-bar .controls {
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .result-bar .controls > .btn {
+    flex: none;
+  }
+  .sort-btn {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+}
 .filter-badge {
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -345,6 +523,31 @@
   height: 4px;
   border-radius: 50%;
   background: var(--color-border);
+}
+/* Jumlah halaman + tombol Wishlist: tombol hanya ada di mobile (≤759px), sebaris di kanan "N hlm".
+   Di desktop pembungkus tidak membuat kotak (display: contents), sehingga "N hlm" tetap sebaris dengan rating & tahun. */
+.detail-pages-row {
+  display: contents;
+}
+.detail-meta .detail-wish {
+  display: none;
+}
+@media (max-width: 759px) {
+  .detail-meta .sep-pages {
+    display: none;
+  }
+  .detail-pages-row {
+    display: flex;
+    flex: 1 1 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+  .detail-meta .detail-wish {
+    display: inline-flex;
+    flex: none;
+  }
 }
 .rating {
   display: inline-flex;

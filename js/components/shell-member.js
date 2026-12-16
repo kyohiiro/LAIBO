@@ -72,11 +72,41 @@
       syncCompact(e.detail.y, true),
     );
 
+    /* Mobile (≤759px): selama pencarian aktif, logo & ikon aksi disembunyikan agar kolom pencarian dan
+       panelnya memakai seluruh lebar header. Gerak diatur CSS (layout.css) lewat kelas `is-searching`;
+       di sini hanya mengukur lebar asli kedua elemen (--hdr-w) agar transisi width berjalan dari/ke
+       ukuran sebenarnya, lalu membersihkannya setelah selesai supaya layout kembali sepenuhnya fluid. */
+    const phone = window.matchMedia("(max-width: 759px)"),
+      collapsing = [u.$(".logo", header), u.$(".m-actions", header)];
+    let restoreTimer = 0;
+    const setSearching = (on) => {
+      clearTimeout(restoreTimer);
+      if (on) {
+        if (!phone.matches) return;
+        collapsing.forEach((el) => {
+          if (!el.style.getPropertyValue("--hdr-w"))
+            el.style.setProperty(
+              "--hdr-w",
+              el.getBoundingClientRect().width + "px",
+            );
+        });
+        header.getBoundingClientRect(); // terapkan lebar terukur dulu, baru mulai transisi
+        header.classList.add("is-searching");
+      } else {
+        header.classList.remove("is-searching");
+        restoreTimer = setTimeout(
+          () => collapsing.forEach((el) => el.style.removeProperty("--hdr-w")),
+          420,
+        );
+      }
+    };
+
     let backdrop = null;
     const close = () => {
       if (!panel.classList.contains("hidden"))
         L.ui.leave(panel, { hide: true, ms: 130 });
       input.setAttribute("aria-expanded", "false");
+      setSearching(false);
       if (backdrop) {
         L.ui.leave(backdrop, { ms: 160 });
         backdrop = null;
@@ -86,6 +116,7 @@
       renderPanel();
       L.ui.enter(panel);
       input.setAttribute("aria-expanded", "true");
+      setSearching(true);
       if (!backdrop) {
         backdrop = document.createElement("div");
         backdrop.className = "search-backdrop";

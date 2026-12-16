@@ -120,6 +120,143 @@
     return out.join("");
   }
 
+  /* Urutkan: daftar opsi <select> bawaan di mobile ditentukan OS/browser dan tidak bisa diberi gaya via CSS,
+     jadi tampilannya diganti dropdown kustom (pola listbox). <select id="sortSel"> tetap ada (tersembunyi) sebagai
+     sumber nilai: dropdown mengisi nilainya lalu memicu event `change`, sehingga logika urutan di bawah tidak berubah. */
+  function sortDropdown(cur) {
+    const keys = Object.keys(c.sortLabels);
+    const key = c.sortLabels[cur] ? cur : keys[0];
+    const longest = keys
+      .map((k) => c.sortLabels[k])
+      .reduce((a, b) => (b.length > a.length ? b : a));
+    return `<div class="sort-dd" id="sortDd">
+      <select id="sortSel" hidden tabindex="-1" aria-hidden="true">${keys.map((k) => `<option value="${k}"${k === key ? " selected" : ""}>Urutkan: ${c.sortLabels[k]}</option>`).join("")}</select>
+      <button type="button" class="select sort-btn" id="sortBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sortList"><span class="sort-btn-text"><span class="sort-cur">Urutkan: ${c.sortLabels[key]}</span><span class="sort-sizer" aria-hidden="true">Urutkan: ${longest}</span></span>${icon("chevron-down", 16)}</button>
+      <ul class="sort-menu hidden" id="sortList" role="listbox" aria-label="Urutkan" tabindex="-1">${keys.map((k) => `<li class="sort-opt" role="option" id="sortOpt-${k}" data-v="${k}" aria-selected="${k === key}"><span>${c.sortLabels[k]}</span>${icon("check", 16)}</li>`).join("")}</ul>
+    </div>`;
+  }
+  function initSort(el) {
+    const dd = el.querySelector("#sortDd");
+    if (!dd) return null;
+    const native = dd.querySelector("#sortSel"),
+      btn = dd.querySelector("#sortBtn"),
+      list = dd.querySelector("#sortList"),
+      opts = Array.from(list.querySelectorAll("[role=option]"));
+    let active = 0,
+      isOpen = false,
+      typed = "",
+      typedTimer = 0;
+    const selectedIdx = () =>
+      Math.max(
+        opts.findIndex((o) => o.getAttribute("aria-selected") === "true"),
+        0,
+      );
+    const setActive = (i) => {
+      active = Math.min(Math.max(i, 0), opts.length - 1);
+      opts.forEach((o, n) => o.classList.toggle("is-active", n === active));
+      const o = opts[active];
+      list.setAttribute("aria-activedescendant", o.id);
+      if (o.offsetTop < list.scrollTop) list.scrollTop = o.offsetTop;
+      else if (
+        o.offsetTop + o.offsetHeight >
+        list.scrollTop + list.clientHeight
+      )
+        list.scrollTop = o.offsetTop + o.offsetHeight - list.clientHeight;
+    };
+    /* tetap di dalam viewport: rata kanan bila meluap ke kanan, buka ke atas bila tidak muat di bawah */
+    const place = () => {
+      list.classList.remove("is-right", "is-up");
+      const r = list.getBoundingClientRect(),
+        b = btn.getBoundingClientRect();
+      if (r.right > document.documentElement.clientWidth - 8)
+        list.classList.add("is-right");
+      if (r.bottom > window.innerHeight - 8 && b.top > r.height + 16)
+        list.classList.add("is-up");
+    };
+    const onOutside = (e) => {
+      if (!dd.contains(e.target)) close(false);
+    };
+    const onResize = () => close(false);
+    function open() {
+      if (isOpen) return;
+      isOpen = true;
+      L.ui.enter(list);
+      btn.setAttribute("aria-expanded", "true");
+      place();
+      setActive(selectedIdx());
+      list.focus({ preventScroll: true });
+      document.addEventListener("pointerdown", onOutside, true);
+      window.addEventListener("resize", onResize);
+    }
+    function close(refocus) {
+      if (!isOpen) return;
+      isOpen = false;
+      L.ui.leave(list, { hide: true, ms: 130 });
+      btn.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", onOutside, true);
+      window.removeEventListener("resize", onResize);
+      if (refocus) btn.focus({ preventScroll: true });
+    }
+    const choose = (i) => {
+      const o = opts[i];
+      if (!o) return;
+      close(true);
+      if (o.dataset.v !== native.value) {
+        native.value = o.dataset.v;
+        native.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    };
+    const typeahead = (ch) => {
+      clearTimeout(typedTimer);
+      typed += ch.toLowerCase();
+      typedTimer = setTimeout(() => (typed = ""), 600);
+      const from = typed.length === 1 ? active + 1 : active;
+      const hit = opts
+        .slice(from)
+        .concat(opts.slice(0, from))
+        .find((o) => o.textContent.trim().toLowerCase().startsWith(typed));
+      if (hit) setActive(opts.indexOf(hit));
+    };
+    btn.addEventListener("click", () => (isOpen ? close(true) : open()));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        open();
+      }
+    });
+    list.addEventListener("keydown", (e) => {
+      const k = e.key;
+      if (k === "ArrowDown") setActive(active + 1);
+      else if (k === "ArrowUp") setActive(active - 1);
+      else if (k === "Home" || k === "PageUp") setActive(0);
+      else if (k === "End" || k === "PageDown") setActive(opts.length - 1);
+      else if (k === "Enter" || k === " ") {
+        if (!e.repeat) choose(active);
+      } else if (k === "Escape") {
+        e.stopPropagation();
+        close(true);
+      } else if (k === "Tab") {
+        close(false);
+        return;
+      } else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        typeahead(k);
+        return;
+      } else return;
+      e.preventDefault();
+    });
+    list.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const o = e.target.closest("[role=option]");
+      if (o) setActive(opts.indexOf(o));
+    });
+    list.addEventListener("click", (e) => {
+      const o = e.target.closest("[role=option]");
+      if (o) choose(opts.indexOf(o));
+    });
+    return () => close(false);
+  }
+  let sortTeardown = null;
+
   L.pages.user.search = {
     render(ctx) {
       const q = ctx.query;
@@ -129,14 +266,7 @@
         <form class="search-bar-page" id="pageSearch" role="search"><div class="search-box">${icon("search", 18)}<label class="sr-only" for="pq">Kata kunci</label><input id="pq" class="input" type="search" value="${u.esc(q.q || "")}" placeholder="Judul, penulis, penerbit, kategori, atau ISBN" autocomplete="off"></div><button class="btn" type="submit">Cari</button></form>
         <div class="result-bar"><p id="resultCount" class="mb-0" aria-live="polite"></p>
           <div class="controls"><button type="button" class="btn btn-secondary" id="openFilter">${icon("sliders", 18)} Filter ${n ? `<span class="filter-badge" aria-label="${n} filter aktif">${n}</span>` : ""}</button>
-          <label class="sr-only" for="sortSel">Urutkan</label><select id="sortSel" class="select" style="width:auto;min-height:42px">${Object.entries(
-            c.sortLabels,
-          )
-            .map(
-              ([k, v]) =>
-                `<option value="${k}"${(q.sort || "relevansi") === k ? " selected" : ""}>Urutkan: ${v}</option>`,
-            )
-            .join("")}</select></div></div>
+          ${sortDropdown(q.sort || "relevansi")}</div></div>
         <div class="active-filters" id="activeFilters"></div>
         <div id="results" aria-live="polite"></div>
       </div>`;
@@ -202,6 +332,7 @@
       el.querySelector("#sortSel").addEventListener("change", (e) =>
         nav({ sort: e.target.value === "relevansi" ? "" : e.target.value }),
       );
+      sortTeardown = initSort(el);
       el.addEventListener("click", (e) => {
         if (e.target.closest("[data-more]")) {
           shown += PAGE;
@@ -238,6 +369,12 @@
       el.querySelector("#openFilter").addEventListener("click", () =>
         openFilters(q, nav),
       );
+    },
+    unmount() {
+      if (sortTeardown) {
+        sortTeardown();
+        sortTeardown = null;
+      }
     },
   };
 

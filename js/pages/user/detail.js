@@ -189,7 +189,6 @@
       const m = svc.me();
       if (!b || b.publishStatus !== "aktif")
         return `<div class="container">${c.empty({ icon: "book", title: "Buku tidak ditemukan", text: "Judul yang Anda cari tidak ada atau sedang disembunyikan dari katalog.", action: '<a class="btn" href="#/cari">Telusuri Koleksi</a>' })}</div>`;
-      const a = svc.availability(b);
       const wished = svc.isWished(b.id);
       const similar = b.similar
         .map(svc.book)
@@ -208,10 +207,8 @@
           <div class="detail-info">
             <h1>${u.esc(b.title)}</h1>
             <p style="font-size:16px;margin-bottom:8px">oleh <strong>${u.esc(b.author)}</strong></p>
-            <div class="detail-meta"><span class="rating">${c.stars(b.rating)} ${b.rating.toFixed(1)} <span class="muted" style="font-weight:400">(${b.ratingCount} ulasan)</span></span><span class="sep"></span><span>${b.publishedYear}</span><span class="sep"></span><span>${b.pages} hlm</span></div>
+            <div class="detail-meta"><span class="rating">${c.stars(b.rating)} ${b.rating.toFixed(1)} <span class="muted" style="font-weight:400">(${b.ratingCount} ulasan)</span></span><span class="sep"></span><span>${b.publishedYear}</span><span class="sep sep-pages"></span><span class="detail-pages-row"><span>${b.pages} hlm</span><button type="button" class="btn btn-secondary btn-sm detail-wish" data-wish="${b.id}" aria-pressed="${wished}">${icon("heart", 18)} ${wished ? " Tersimpan" : " Wishlist"}</button></span></div>
             <div class="chip-row mb-1">${b.categories.map((k) => `<a class="chip chip-soft" href="#/cari?kat=${encodeURIComponent(k)}">${L.catIconSvg(k, 15)}${u.esc(k)}</a>`).join("")}</div>
-            <div class="row wrap" style="margin:10px 0 4px"><span class="label-sm">Status:</span>${ui.badge(a.label, a.tone)} ${c.formatChips(b)}
-              <button type="button" class="btn btn-secondary btn-sm" data-wish="${b.id}" aria-pressed="${wished}" style="margin-left:auto">${icon("heart", 18)} ${wished ? " Tersimpan" : " Wishlist"}</button></div>
             <section class="acquire" aria-label="Cara memperoleh">${accordion(digitalCard(b, m), "digital")}${accordion(physCard(b, m), "physical")}</section>
             <div class="tabs" role="tablist" aria-label="Informasi buku" style="margin-top:18px">${tabs.map((t, i) => `<button type="button" class="tab" role="tab" id="tab-${t[0]}" data-tab="${t[0]}" aria-selected="${i === 0}" aria-controls="panel-${t[0]}" tabindex="${i === 0 ? 0 : -1}">${t[1]}</button>`).join("")}</div>
             <div class="tab-panel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">${tabDesc(b)}</div>

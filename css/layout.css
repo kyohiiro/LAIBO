@@ -714,7 +714,9 @@
   box-shadow: 0 0 0 3px
     color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
-.m-search .icon {
+/* Hanya ikon kaca pembesar milik kolom (anak langsung form). Selector keturunan `.m-search .icon`
+   sebelumnya ikut mengenai ikon di dalam .search-panel sehingga semuanya menumpuk di satu titik. */
+.m-search > .icon {
   position: absolute;
   left: 15px;
   top: 50%;
@@ -856,6 +858,76 @@
 }
 body.has-bottomnav {
   padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom));
+}
+
+/* Pencarian diperluas di mobile (≤759px): saat panel saran terbuka (kelas `is-searching` dari shell-member.js),
+   logo dan ikon aksi (tema, notifikasi) memudar & mengecil ke lebar 0 sehingga kolom pencarian — dan panel
+   di bawahnya, yang mengikuti lebar form — memakai seluruh lebar header. Lebar awal logo/aksi diukur lewat JS
+   ke --hdr-w supaya transisi width berjalan dari dan ke ukuran aslinya. Tampilan normal tidak berubah. */
+@media (max-width: 759px) {
+  /* isi logo/aksi yang menciut ke lebar 0 tidak boleh melebarkan halaman; `clip` (bukan hidden)
+     tidak membuat scroll container sehingga sticky dan panel di bawah header tetap normal */
+  .m-header {
+    overflow-x: clip;
+  }
+  .m-header-inner {
+    gap: 0; /* jarak dipindah ke margin agar ikut menyusut bersama elemennya */
+  }
+  .m-header .logo,
+  .m-header .m-actions {
+    flex: none;
+    min-width: 0;
+    width: var(--hdr-w, auto);
+    transition:
+      width 320ms var(--ease-out),
+      margin 320ms var(--ease-out),
+      opacity 200ms var(--ease-out) 90ms,
+      visibility 0s linear 0s;
+  }
+  .m-header .logo {
+    margin-right: 12px;
+  }
+  .m-header .m-actions {
+    margin-left: 12px;
+  }
+  .m-header.is-searching .logo,
+  .m-header.is-searching .m-actions {
+    width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    opacity: 0;
+    visibility: hidden; /* keluar dari urutan Tab setelah pudar */
+    pointer-events: none;
+    transition:
+      width 320ms var(--ease-out),
+      margin 320ms var(--ease-out),
+      opacity 140ms var(--ease-in),
+      visibility 0s linear 320ms;
+  }
+  /* panel tetap di dalam viewport; gulir sendiri bila isinya lebih tinggi */
+  .search-panel {
+    max-height: calc(100vh - var(--header-h) - 24px);
+    max-height: calc(100dvh - var(--header-h) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .search-panel button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) {
+  /* tanpa gerak spasial: hanya pudar sederhana */
+  .m-header .logo,
+  .m-header .m-actions {
+    transition: opacity 120ms linear !important;
+  }
+  .m-header.is-searching .logo,
+  .m-header.is-searching .m-actions {
+    transition:
+      opacity 120ms linear,
+      visibility 0s linear 120ms !important;
+  }
 }
 
 @media (min-width: 900px) {
