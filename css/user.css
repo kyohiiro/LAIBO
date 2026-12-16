@@ -994,6 +994,9 @@ a.stat-tile:hover {
     grid-template-columns: minmax(0, 1fr);
     font-size: 12px;
   }
+  .result-bar .controls {
+    gap: 7px;
+  }
   .acquire > .acq-card + .acq-card {
     border-left: 0;
   }
